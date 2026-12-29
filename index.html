@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#18362e;font:16px/1.45 system-ui,sans-serif;--pine:#103d32;--lime:#d1f58a;--line:#e4e9e1;--muted:#62746b}main{max-width:620px;margin:auto;padding:20px 16px 128px}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;background:#eff2ec;padding:11px 14px;min-width:0}button{cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}button:active{transform:scale(.97)}input,select{width:100%;margin-top:5px;background:white;border:1px solid #dce3db}label,small,.muted{display:block;color:var(--muted);font-size:13px}input,select{color:#143a2f;font-size:16px}label{margin:12px 0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px;line-height:1.15;margin:24px 0 16px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:17px}b,strong,h1,h2,h3{font-weight:620}b,h1,h2,p,span{overflow-wrap:anywhere}svg{width:21px;height:21px;flex:none;vertical-align:middle}.row,header,.line{display:flex;align-items:center;gap:10px}.line,header{justify-content:space-between}.grow{flex:1;min-width:0}.full{width:100%;margin-top:12px}.primary,.hero{background:var(--pine);color:white}.primary{padding:14px}.light{background:var(--lime);color:var(--pine)}.bare{background:none;padding:6px;min-width:42px}.card,.hero{padding:18px;border-radius:24px;margin-top:14px}.card{background:white;border:1px solid var(--line)}.hero{position:relative;overflow:hidden;padding:22px}.hero>*{position:relative}.hero:before{content:'';position:absolute;right:-43px;top:-85px;width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#a4d5a633 9px 10px)}.hero small{color:#c6dbcd}.hero strong{font-size:44px;letter-spacing:-2px;color:var(--lime)}.track{height:6px;background:#ffffff29;border-radius:10px;margin:12px 0}.track div{height:100%;background:var(--lime);border-radius:10px}.brand{font-size:25px;letter-spacing:-1px;font-weight:700}.logo{background:var(--lime);padding:7px;border-radius:12px;width:38px;height:38px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.grid small{padding:10px 0}.grid button{padding:0;min-height:39px;font-size:15px;position:relative;border-radius:13px;background:transparent}.grid .done{background:#e2f5c2}.grid .today{box-shadow:inset 0 0 0 1px #55806a}.grid .active{color:white;background:var(--pine)}.done:after{content:'';width:4px;height:4px;background:currentColor;border-radius:50%;position:absolute;bottom:3px}nav{display:flex;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));width:min(94%,560px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:25px;padding:7px;box-shadow:0 10px 38px #12392718}nav button{flex:1;background:none;font-size:12px;flex-direction:column;gap:3px;border-radius:19px;padding:9px 2px;color:var(--muted)}nav .on{background:#e9f6d5;color:var(--pine)}.item{width:100%;display:flex;justify-content:flex-start;text-align:left;background:none;padding:14px 0;gap:12px;border-radius:0}.item+.item,.rule{border-top:1px solid var(--line)}.badge{background:#edf4e5;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;flex:none}.minus{color:#ac402e}.plus{color:#207554}.negative{background:#fce5de;color:#932d20}.positive{background:#d9f4d8;color:#135933}.section{margin:24px 0 10px}.empty{padding:20px 4px;color:var(--muted);text-align:center;font-size:14px}.qty{font-variant-numeric:tabular-nums;white-space:nowrap}.sheet{animation:appear .24s ease-out}dialog{border:none;border-radius:26px;padding:20px;color:inherit;background:#f5f6ef;width:min(94%,480px)}dialog::backdrop{background:#0d281f70}#msg{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:5;background:#202e28;color:white;border-radius:16px;padding:12px 20px;width:max-content;max-width:90%}#msg:empty{display:none}.paper{border-top:6px solid var(--pine);padding:22px}.paper .line{padding:10px 0}.paper h3{margin:20px 0 6px}.auth{margin:8vh auto 0;max-width:420px}.auth h1{font-size:38px}.auth .hero{padding:32px 24px}.auth .hero svg{color:var(--lime);width:46px;height:46px}.sync{font-size:13px}.stack{display:grid;gap:10px}.fit{width:90px}input[type=date]{min-height:48px;display:block}button:disabled{opacity:.55} @keyframes appear{from{opacity:.4;transform:translateY(5px)}}@media(max-width:370px){main{padding-inline:10px}.card{padding:12px}.row{gap:6px}button{padding-inline:10px}}
 </style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<meta name="referrer" content="no-referrer">
 <script>
 'use strict'
 const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -15,49 +15,61 @@ const uid=()=>crypto.randomUUID(),iso=d=>[d.getFullYear(),String(d.getMonth()+1)
 let timer
 function note(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3200)}
 function popup(title,body){modal.innerHTML=`<div class="line"><h2>${title}</h2>${ib('close','modal.close()','Закрыть')}</div>`+body;modal.showModal()}
-const client=window.supabase?.createClient('https://hscwplbmrqislqushlhg.supabase.co','sb_publishable_hfsWFAcKF2PQJiobq-Wbsg_l6gcndYG',{auth:{storageKey:'takt-revisions-auth',detectSessionInUrl:false}})
-let user,db,version=0,day=today(),busy=false,point,draft,calc,tab='home'
+const storage='takt.journal.v1',pattern=/^[a-f0-9]{64}$/
+let key,db,version=0,day=today(),busy=false,point,draft,calc,tab='home'
+async function rpc(device_key,expected,content){
+const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000)
+try{
+const r=await fetch('https://hscwplbmrqislqushlhg.supabase.co/rest/v1/rpc/takt_journal',{method:'POST',headers:{apikey:'sb_publishable_hfsWFAcKF2PQJiobq-Wbsg_l6gcndYG','Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({device_key,expected,content})})
+if(!r.ok)throw Error('server')
+return await r.json()
+}finally{clearTimeout(timeout)}
+}
+function valid(d){
+const id=x=>typeof x==='string'&&/^[a-f0-9-]{36}$/.test(x),name=x=>typeof x.name==='string'&&id(x.id)
+return d.points.every(p=>name(p)&&p.products.every(x=>name(x)&&Number.isFinite(x.pack)&&x.tares.every(Number.isFinite)))&&d.reports.every(r=>name(r)&&id(r.point)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.items.every(i=>typeof i.name==='string'&&['minus','plus'].includes(i.sign)&&Number.isFinite(i.qty)&&['кг','г','л','мл','шт','уп'].includes(i.unit)))
+}
 async function boot(){
-if(!client){app.innerHTML='Не удалось загрузить Supabase. Проверь интернет.'+btn('Повторить','location.reload()','full');return}
-user=(await client.auth.getSession()).data.session?.user
-if(!user){app.innerHTML=brand+`<div class="auth"><div class="hero">${icon('cal')}<h1>Журнал<br>ревизий</h1><small>Точки, взвешивания и короткие отчёты для логиста</small></div><form class="card" onsubmit="login(event)"><h2>Вход в Такт</h2><p class="muted">Введи логин и пароль от MODO TEST</p><label>Логин<input id="username" required type="text" autocapitalize="none" spellcheck="false" autocorrect="off" autocomplete="username"></label><label>Пароль<input id="pass" required type="password" autocomplete="current-password"></label><p id="loginError" class="minus" role="alert"></p><button class="primary full">Войти</button></form></div>`;return}
-let {data,error}=await client.from('takt_revisions').select('version,payload').eq('user_id',user.id).maybeSingle()
-if(error){app.innerHTML='Не удалось загрузить данные.'+btn('Обновить','location.reload()','full')+btn('Выйти','logout()','full');return}
-db=data?.payload||{points:[],reports:[]};version=data?.version||0;draw()
+try{
+let saved=localStorage.getItem(storage),incoming=location.hash.startsWith('#join/')?location.hash.slice(6):null
+if(incoming!==null&&!pattern.test(incoming))throw Error('link')
+if(incoming&&incoming!==saved&&saved){
+let old=await rpc(saved)
+if(old.version>0){app.innerHTML=brand+'<h2 class="section">На устройстве уже есть журнал</h2><p>Сохрани ссылку на текущий журнал, чтобы вернуться к нему позже. Журналы не объединяются.</p>'+btn('Скопировать текущую ссылку','copyLink()','full')+btn('Открыть другой журнал','switchBook()','primary full')+btn('Отмена','cancelJoin()','full');key=saved;return}
 }
-async function login(e){
- e.preventDefault()
- const form=e.target,b=form.querySelector('button'),msg=$('loginError'),login=val('username')
- if(b.disabled)return
- if(!/^[-_а-яёa-z0-9]{3,32}$/iu.test(login)){msg.textContent='Нужен логин MODO TEST без адреса почты. От 3 до 32 букв, цифр, дефисов или подчёркиваний.';return}
- b.disabled=true;b.textContent='Входим…';msg.textContent=''
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000)
- try{
- const res=await fetch('https://hscwplbmrqislqushlhg.supabase.co/functions/v1/modo-login',{method:'POST',headers:{apikey:'sb_publishable_hfsWFAcKF2PQJiobq-Wbsg_l6gcndYG','Content-Type':'application/json'},cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,body:JSON.stringify({login,password:$('pass').value})})
- if(!res.ok){msg.textContent=res.status===429?'Слишком много попыток. Попробуй позже.':res.status===401?'Проверь логин и пароль именно от MODO TEST.':'Сервис входа временно недоступен. Попробуй позже.';return}
- const {access_token,refresh_token}=await res.json()
- const {data,error}=await client.auth.setSession({access_token,refresh_token})
- if(error||!data?.session){msg.textContent='Не удалось сохранить сеанс. Повтори вход.';return}
- $('pass').value=''
- await boot()
- }catch{msg.textContent='Нет связи с сервером. Проверь интернет и повтори вход.'}
- finally{clearTimeout(timeout);b.disabled=false;b.textContent='Войти'}
+await openBook(incoming||saved||Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join(''),!!incoming)
+}catch{failure()}
 }
-async function logout(){await client.auth.signOut({scope:'local'});location.reload()}
+function failure(){app.innerHTML=brand+'<h2 class="section">Не удалось открыть журнал</h2><p>Проверь интернет, доступ к хранилищу браузера и личную ссылку.</p>'+btn('Повторить','location.reload()','primary full')+(location.hash.startsWith('#join/')?btn('Вернуться','cancelJoin()','full'):'')}
+function cancelJoin(){location.replace(location.pathname+location.search+'#home');location.reload()}
+async function switchBook(){try{await openBook(location.hash.slice(6),true)}catch{failure()}}
+async function openBook(k,join){
+if(!pattern.test(k))throw Error()
+const data=await rpc(k)
+if(!Number.isInteger(data.version)||data.version&&!valid(data.payload))throw Error()
+localStorage.setItem(storage,k);key=k
+if(join)history.replaceState(null,'',location.pathname+location.search)
+version=data.version;db=data.payload||{points:[],reports:[]};draw()
+}
 async function save(change,after){
 if(busy)return
 busy=true;let next=structuredClone(db);change(next)
-let body={payload:next,version:version+1,user_id:user.id},table=client.from('takt_revisions')
 try{
-let {data,error}=await (version?table.update(body).eq('user_id',user.id).eq('version',version):table.insert(body)).select('version').maybeSingle()
-if(error?.code==='23505'||(!error&&!data)){alert('Есть изменения на другом устройстве. Скопируй несохранённый отчёт и обнови страницу.');return}
-if(error)throw error
+if(localStorage.getItem(storage)!==key)throw Error()
+const data=await rpc(key,version,next)
+if(data.conflict){alert('Журнал изменён на другом устройстве. Сохрани текст правок и обнови страницу.');return}
+if(data.version!==version+1)throw Error()
 db=next;version=data.version;modal.close();after();note('Сохранено')
-}catch(e){alert('Не удалось сохранить. Проверь соединение и повтори.')}finally{busy=false}
+}catch{alert('Не удалось сохранить. Проверь интернет и повтори.')}finally{busy=false}
+}
+function profile(){popup('Мой журнал','<p>Данные хранятся в Supabase. Этот браузер запомнил доступ.</p><p class="full">Сохрани личную ссылку для другого устройства или восстановления после очистки браузера. Любой, у кого она есть, сможет читать и менять записи.</p>'+btn('Скопировать личную ссылку','copyLink()','primary full','copy')+btn('Обновить данные','location.reload()','full'))}
+async function copyLink(){
+const url=location.origin+location.pathname+'?v=journal1#join/'+key
+try{await navigator.clipboard.writeText(url);modal.close();note('Личная ссылка скопирована')}catch{prompt('Сохрани личную ссылку в надёжном месте',url)}
 }
 const current=()=>db.points.find(p=>p.id===point),active=()=>db.points.filter(p=>!p.hidden),reports=()=>db.reports.slice().sort((a,b)=>b.date.localeCompare(a.date)),findReport=id=>db.reports.find(r=>r.id===id)
 function go(hash){if(busy)return;if(location.hash==='#'+hash)draw();else location.hash=hash}
-window.onhashchange=()=>{if(db){modal.close();draw();scrollTo(0,0)}}
+window.onhashchange=()=>{if(location.hash.startsWith('#join/'))return location.reload();if(db){modal.close();draw();scrollTo(0,0)}}
 function draw(){
 let [page,id]=location.hash.slice(1).split('/')
 if(page==='point'&&db.points.some(p=>p.id===id))point=id;else if(!['history','points','report','weigh','edit','new'].includes(page))page='home'
@@ -74,9 +86,8 @@ case 'edit':case 'new':body=editor(page,id);break
 default:body=home()
 }
 tab=page==='home'?page:['history','report'].includes(page)?'history':'points'
-app.innerHTML=`<header>${brand}${btn('Профиль','profile()','bare sync','user')}</header><div class="sheet">${body}</div><nav>${[['home','cal','Календарь'],['points','pin','Точки'],['history','file','Отчёты']].map(([k,i,l])=>btn(l,`go('${k}')`,tab===k?'on':'',i)).join('')}</nav>`
+app.innerHTML=`<header>${brand}${btn('Журнал','profile()','bare sync','file')}</header><div class="sheet">${body}</div><nav>${[['home','cal','Календарь'],['points','pin','Точки'],['history','file','Отчёты']].map(([k,i,l])=>btn(l,`go('${k}')`,tab===k?'on':'',i)).join('')}</nav>`
 }
-function profile(){popup('Профиль','<p>'+"Аккаунт MODO TEST"+'</p><small>Supabase · MODO TEST</small>'+btn('Обновить данные','location.reload()','full')+btn('Выйти','logout()','full minus'))}
 function back(l,k){return btn(l,`go('${k}')`,'bare section','back')}
 function list(rows){return rows.length?'<div class="card">'+rows.map(r=>btn(`<span class="badge">${icon('file')}</span><span class="grow">${esc(r.name)}<small>${fmt(r.date)} · Позиций: ${r.items.length}</small></span>${icon('next')}`,`go('report/${r.id}')`,'item')).join('')+'</div>':empty('Ревизий пока нет')}
 function places(rows,choose=false){return rows.length?'<div class="card">'+rows.map(p=>{let last=reports().find(r=>r.point===p.id);return btn(`<span class="badge">${icon('pin')}</span><span class="grow">${esc(p.name)}<small>${last?'Последняя · '+fmt(last.date):'Ещё не проверяли'}</small></span>${icon('next')}`,choose?`start('${p.id}',true)`:`go('point/${p.id}')`,'item')}).join('')+'</div>':empty('Добавь первую точку, чтобы начать')}
