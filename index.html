@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6ef"><title>Такт · Ревизии</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#18362e;font:16px/1.45 system-ui,sans-serif;--pine:#103d32;--lime:#d1f58a;--line:#e4e9e1;--muted:#62746b}main{max-width:620px;margin:auto;padding:20px 16px 128px}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;background:#eff2ec;padding:11px 14px;min-width:0}button{cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}button:active{transform:scale(.97)}input,select{width:100%;margin-top:5px;background:white;border:1px solid #dce3db}label,small,.muted{display:block;color:var(--muted);font-size:13px}input,select{color:#143a2f;font-size:16px}label{margin:12px 0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px;line-height:1.15;margin:24px 0 16px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:17px}b,strong,h1,h2,h3{font-weight:620}b,h1,h2,p,span{overflow-wrap:anywhere}svg{width:21px;height:21px;flex:none;vertical-align:middle}.row,header,.line{display:flex;align-items:center;gap:10px}.line,header{justify-content:space-between}.grow{flex:1;min-width:0}.full{width:100%;margin-top:12px}.primary,.hero{background:var(--pine);color:white}.primary{padding:14px}.light{background:var(--lime);color:var(--pine)}.bare{background:none;padding:6px;min-width:42px}.card,.hero{padding:18px;border-radius:24px;margin-top:14px}.card{background:white;border:1px solid var(--line)}.hero{position:relative;overflow:hidden;padding:22px}.hero>*{position:relative}.hero:before{content:'';position:absolute;right:-43px;top:-85px;width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#a4d5a633 9px 10px)}.hero small{color:#c6dbcd}.hero strong{font-size:44px;letter-spacing:-2px;color:var(--lime)}.track{height:6px;background:#ffffff29;border-radius:10px;margin:12px 0}.track div{height:100%;background:var(--lime);border-radius:10px}.brand{font-size:25px;letter-spacing:-1px;font-weight:700}.logo{background:var(--lime);padding:7px;border-radius:12px;width:38px;height:38px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.grid small{padding:10px 0}.grid button{padding:0;min-height:39px;font-size:15px;position:relative;border-radius:13px;background:transparent}.grid .done{background:#e2f5c2}.grid .today{box-shadow:inset 0 0 0 1px #55806a}.grid .active{color:white;background:var(--pine)}.done:after{content:'';width:4px;height:4px;background:currentColor;border-radius:50%;position:absolute;bottom:3px}nav{display:flex;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));width:min(94%,560px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:25px;padding:7px;box-shadow:0 10px 38px #12392718}nav button{flex:1;background:none;font-size:12px;flex-direction:column;gap:3px;border-radius:19px;padding:9px 2px;color:var(--muted)}nav .on{background:#e9f6d5;color:var(--pine)}.item{width:100%;display:flex;justify-content:flex-start;text-align:left;background:none;padding:14px 0;gap:12px;border-radius:0}.item+.item,.rule{border-top:1px solid var(--line)}.badge{background:#edf4e5;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;flex:none}.minus{color:#ac402e}.plus{color:#207554}.negative{background:#fce5de;color:#932d20}.positive{background:#d9f4d8;color:#135933}.section{margin:24px 0 10px}.empty{padding:20px 4px;color:var(--muted);text-align:center;font-size:14px}.qty{font-variant-numeric:tabular-nums;white-space:nowrap}.sheet{animation:appear .24s ease-out}dialog{border:none;border-radius:26px;padding:20px;color:inherit;background:#f5f6ef;width:min(94%,480px)}dialog::backdrop{background:#0d281f70}#msg{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:5;background:#202e28;color:white;border-radius:16px;padding:12px 20px;width:max-content;max-width:90%}#msg:empty{display:none}.paper{border-top:6px solid var(--pine);padding:22px}.paper .line{padding:10px 0}.paper h3{margin:20px 0 6px}.auth{margin:8vh auto 0;max-width:420px}.auth h1{font-size:38px}.auth .hero{padding:32px 24px}.auth .hero svg{color:var(--lime);width:46px;height:46px}.sync{font-size:13px}.stack{display:grid;gap:10px}.fit{width:90px}input[type=date]{min-height:48px;display:block}button:disabled{opacity:.55} @keyframes appear{from{opacity:.4;transform:translateY(5px)}}@media(max-width:370px){main{padding-inline:10px}.card{padding:12px}.row{gap:6px}button{padding-inline:10px}}
-</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
+.result{border-radius:13px;font-size:14px;padding:8px 12px;color:#405f53;background:#eff4ed;text-align:right;font-variant-numeric:tabular-nums;max-width:51%}.ready{background:#e5f7c7;font-weight:650;font-size:17px}.bigWeight{font-size:30px;font-weight:560;text-align:center;padding:18px}dialog{max-height:88dvh;overflow:auto}dialog[open]{animation:appear .18s ease-out}.item small{margin-top:3px}.item .result small{font-weight:450}#weightError,#productError{font-size:14px;margin-top:8px}dialog h2{overflow-wrap:anywhere;min-width:0}</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
 <meta name="referrer" content="no-referrer">
 <script>
 'use strict'
@@ -16,7 +16,7 @@ let timer
 function note(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3200)}
 function popup(title,body){modal.innerHTML=`<div class="line"><h2>${title}</h2>${ib('close','modal.close()','Закрыть')}</div>`+body;modal.showModal()}
 const storage='takt.journal.v1',pattern=/^[a-f0-9]{64}$/
-let key,db,version=0,day=today(),busy=false,point,draft,calc,tab='home'
+let key,db,version=0,day=today(),busy=false,point,draft,tab='home'
 async function rpc(device_key,expected,content){
 const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000)
 try{
@@ -59,7 +59,7 @@ if(localStorage.getItem(storage)!==key)throw Error()
 const data=await rpc(key,version,next)
 if(data.conflict){alert('Журнал изменён на другом устройстве. Сохрани текст правок и обнови страницу.');return}
 if(data.version!==version+1)throw Error()
-db=next;version=data.version;modal.close();after();note('Сохранено')
+db=next;version=data.version;modal.close();busy=false;after();note('Сохранено')
 }catch{alert('Не удалось сохранить. Проверь интернет и повтори.')}finally{busy=false}
 }
 function profile(){popup('Мой журнал','<p>Данные хранятся в Supabase. Этот браузер запомнил доступ.</p><p class="full">Сохрани личную ссылку для другого устройства или восстановления после очистки браузера. Любой, у кого она есть, сможет читать и менять записи.</p>'+btn('Скопировать личную ссылку','copyLink()','primary full','copy')+btn('Обновить данные','location.reload()','full'))}
@@ -78,7 +78,7 @@ if(['weigh','new'].includes(page))point=id
 let body
 switch(page){
 case 'points':body='<h1>Точки</h1>'+btn('Добавить точку','editPoint(false)','primary full','add')+places(active())+(db.points.some(x=>x.hidden)?'<h3 class="section">Архив</h3>'+places(db.points.filter(p=>p.hidden)):'');break
-case 'point':body=back('Точки','points')+`<div class="line"><h1>${esc(current().name)}</h1>${ib('edit','editPoint(true)','Изменить точку')}</div>`+btn('Новая ревизия',`start('${id}')`,'primary full','add')+btn('Калькулятор веса',`go('weigh/${id}')`,'light full','calc')+'<h2 class="section">История точки</h2>'+list(reports().filter(r=>r.point===id));break
+case 'point':body=back('Точки','points')+`<div class="line"><h1>${esc(current().name)}</h1>${btn('Настройки','editPoint(true)','bare sync','edit')}</div>`+btn('Новая ревизия',`start('${id}')`,'primary full','add')+btn('Калькулятор веса',`go('weigh/${id}')`,'light full','calc')+'<h2 class="section">История точки</h2>'+list(reports().filter(r=>r.point===id));break
 case 'history':body='<h1>Все ревизии</h1>'+list(reports());break
 case 'report':body=showReport(findReport(id));break
 case 'weigh':body=weigh();break
@@ -101,7 +101,7 @@ return `<div class="hero"><small>Проверено точек за месяц</
 <div class="line section"><h2>${fmt(day,{day:'numeric',month:'long'})}</h2>${btn('Сегодня','day=today();draw()','bare muted')}</div>${list(rows.filter(r=>r.date===day))}`
 }
 function pick(){popup(fmt(day),places(active(),true))}
-function editPoint(edit){let p=edit?current():null;popup(edit?'Настройки точки':'Новая точка',`<form onsubmit="putPoint(event,${edit})"><label>Название или адрес<input required maxlength="90" autofocus id="place" value="${esc(p?.name||'')}"></label><button class="primary full">Сохранить</button></form>`+(edit?btn(p.hidden?'Восстановить':'В архив','archive()','full'):'') )}
+function editPoint(edit){let p=edit?current():null;popup(edit?'Настройки точки':'Новая точка',`<form onsubmit="putPoint(event,${edit})"><label>Название или адрес<input required maxlength="90" autofocus id="place" value="${esc(p?.name||'')}"></label><button class="primary full">Сохранить</button></form>`+(edit?btn('Позиции и тара','tareSettings()','full light','calc')+btn(p.hidden?'Восстановить':'В архив','archive()','full'):'') )}
 function archive(){save(d=>{let p=d.points.find(x=>x.id===point);p.hidden=!p.hidden},()=>go('points'))}
 function putPoint(e,edit){e.preventDefault();let name=val('place'),id=edit?point:uid();if(!name)return
 save(d=>{if(edit)d.points.find(p=>p.id===id).name=name;else d.points.push({id,name,products:[{id:uid(),name:'Кофе в зернах',pack:1000,tares:[540]}]})},()=>go('point/'+id))}
@@ -119,40 +119,74 @@ const parse=s=>/^\d+(?:[.,]\d{1,6})?$/.test(s)?Number(s.replace(',','.')):NaN
 function putItem(e,i){e.preventDefault();let x={name:val('product'),qty:parse(val('amount')),unit:val('unit'),sign:val('direction')};if(!x.name||!(x.qty>0&&x.qty<1e9))return alert('Введи название и положительную величину расхождения');draft.items[i<0?draft.items.length:i]=x;modal.close();draw()}
 function finish(){if(!$('date').value||!$('date').checkValidity())return note('Выбери дату не позднее сегодняшней')
 draft.date=val('date');let r=structuredClone(draft)
-save(d=>{d.reports=[r,...d.reports.filter(x=>x.id!==r.id)]},()=>{day=r.date;draft=null;go('report/'+r.id)})}
+save(d=>{d.reports=[r,...d.reports.filter(x=>x.id!==r.id)]},()=>{day=r.date;clearPoint(r.point);draft=null;go('report/'+r.id)})}
 function amount(x){return (x.sign==='minus'?'−':'+')+num(x.qty)+' '+x.unit}
 const groups=[['minus','Недостача'],['plus','Излишки']]
 function reportText(r){let lines=['Ревизия · '+r.name,fmt(r.date)];for(let [s,t] of groups){let a=r.items.filter(x=>x.sign===s);if(a.length)lines.push('',(s==='minus'?'🔴 ':'🟢 ')+t,...a.map(x=>'• '+x.name+'   '+amount(x)))}if(!r.items.length)lines.push('','Без значимых расхождений');return lines.join('\n')}
 function showReport(r){return back('К точке','point/'+r.point)+`<div class="card paper"><small>РЕВИЗИЯ · ${fmt(r.date)}</small><h1>${esc(r.name)}</h1>${groups.map(([s,t])=>{let a=r.items.filter(x=>x.sign===s);return a.length?`<h3 class="${s}">${t}</h3>`+a.map(x=>`<div class="line rule"><span>${esc(x.name)}</span><b class="qty ${s}">${amount(x)}</b></div>`).join(''):''}).join('')||'Без значимых расхождений'}</div><div class="row">${btn('Копировать',`send('${r.id}',false)`,'primary full','copy')}${btn('Поделиться',`send('${r.id}',true)`,'light full')}</div>${btn('Изменить',`go('edit/${r.id}')`,'full','edit')}${btn('Удалить ревизию',`removeReport('${r.id}')`,'bare full minus')}`}
 function removeReport(id){if(confirm('Удалить ревизию и её отчёт?'))save(d=>d.reports=d.reports.filter(x=>x.id!==id),()=>go('history'))}
 async function send(id,share){let text=reportText(findReport(id));try{if(share&&navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Отчёт скопирован')}catch(e){if(e.name!=='AbortError')popup('Скопируй текст',`<textarea style="width:100%" rows="14">${esc(text)}</textarea>`)}}
-function weigh(){
-let p=current()
-return btn('Назад',"if(history.length>1)history.back();else go('point/"+point+"')",'bare section','back')+'<h1>Калькулятор</h1><p>'+esc(p.name)+'</p><div class="card">'+p.products.map(x=>btn(`<span class="badge">${icon('calc')}</span><span class="grow">${esc(x.name)}<small>Тара · ${x.tares.map(num).join(' / ')} г</small></span>${icon('next')}`,`openCalc('${x.id}')`,'item')).join('')+'</div>'+btn('Добавить продукт','openCalc()','full light','add')+'<div id="work"></div>'}
-function openCalc(id){calc=structuredClone(current().products.find(x=>x.id===id)||{id:uid(),name:'',tares:[0],pack:1000})
-$('work').innerHTML=`<div class="card" oninput="compute()"><label>Продукт<input maxlength="80" id="pn" value="${esc(calc.name)}"></label><div id="bins">${calc.tares.map(bin).join('')}</div>${btn('Ещё ёмкость','more()','full','add')}<div class="row"><label class="grow">Закрытых пачек<input id="packs" inputmode="numeric" placeholder="0"></label><label class="grow">Вес пачки, г<input id="pack" inputmode="decimal" value="${calc.pack}"></label></div><div class="hero" id="total"></div>${btn('Сохранить продукт и тару','saveCalc()','full primary')}<small class="full">Настройки действуют только для этой точки. Взвешивания в отчёт не попадают.</small>${id?btn('Удалить продукт','dropProduct()','full bare minus'):''}</div>`
-compute();$('work').scrollIntoView({behavior:'smooth'})}
-function bin(t,i){return `<div class="row bin"><label class="grow">С тарой, г<input class="gross" inputmode="decimal" placeholder="0"></label><label class="grow">Тара, г<input class="tare" inputmode="decimal" value="${t}"></label>${i?ib('close','this.closest(\'.bin\').remove();compute()','Убрать ёмкость'):''}</div>`}
-function more(){$('bins').insertAdjacentHTML('beforeend',bin(0,1));compute()}
-function calculate(bins,packs,pack){
-if(!Number.isInteger(packs)||packs<0||packs>1e6||!(pack>=0&&pack<1e9)||packs&&pack===0)throw Error('Проверь количество и вес пачек')
-let net=0
-for(let [gross,tare] of bins){
-if(!(tare>=0&&tare<1e9))throw Error('Проверь вес тары')
-if(gross===null)continue
-if(!(gross>=0&&gross<1e9))throw Error('Проверь общий вес')
-if(gross<tare)throw Error('Общий вес меньше веса тары')
-net+=gross-tare
+const readings=new Map()
+const totalTare=x=>Math.round(x.tares.reduce((sum,n)=>sum+n,0)*1e6)/1e6
+const grossFor=x=>readings.get(point+'/'+x.id)
+function netWeight(raw,x){
+ const gross=parse(raw)
+ if(!(gross>=0&&gross<1e9))throw Error('Введи вес в граммах, например 1240')
+ const tare=totalTare(x)
+ if(gross<tare)throw Error('Общий вес меньше тары ('+num(tare)+' г). Проверь вес или настройки точки.')
+ return Math.round((gross-tare)*1e6)/1e6
 }
-return {net,total:net+packs*pack}}
-function compute(){
-let bins=Array.from(document.querySelectorAll('.bin'),b=>{let g=b.querySelector('.gross').value.trim();return [g?parse(g):null,parse(b.querySelector('.tare').value.trim())]})
-try{let pack=parse(val('pack')||'0'),{net,total}=calculate(bins,parse(val('packs')||'0'),pack)
-$('total').innerHTML=`<small>Без тары · ${num(net)} г</small><h2>Всего ${num(total)} г</h2><strong style="font-size:30px">${num(total/1000)} кг</strong>`
-return {id:calc.id,name:val('pn'),tares:bins.map(x=>x[1]),pack}
-}catch(e){$('total').textContent=e.message}}
-function saveCalc(){let x=compute();if(!x)return;if(!x.name)return note('Введи название продукта')
-save(d=>{let p=d.points.find(p=>p.id===point);p.products=[x,...p.products.filter(y=>y.id!==x.id)]},()=>{let values=Array.from(document.querySelectorAll('.gross'),x=>x.value),packs=val('packs');draw();openCalc(x.id);document.querySelectorAll('.gross').forEach((el,i)=>el.value=values[i]);$('packs').value=packs;compute()})}
-function dropProduct(){if(confirm('Удалить продукт из калькулятора этой точки?'))save(d=>{let p=d.points.find(p=>p.id===point);p.products=p.products.filter(y=>y.id!==calc.id)},draw)}
+function clearPoint(id){for(const k of readings.keys())if(k.startsWith(id+'/'))readings.delete(k)}
+function resetWeights(){if(confirm('Очистить результаты взвешивания этой точки? Настройки тары сохранятся.')){clearPoint(point);draw()}}
+function weigh(){
+ const p=current()
+ const rows=p.products.map(x=>{
+ const gross=grossFor(x),has=gross!==undefined
+ const net=has?netWeight(gross,x):0
+ return btn(`<span class="grow">${esc(x.name)}<small>${has?num(parse(gross))+' − '+num(totalTare(x))+' г':'Тара · '+num(totalTare(x))+' г'}</small></span><span class="result ${has?'ready':''}">${has?num(net)+' г':'Ввести'}${has&&net>=1000?'<small>'+num(net/1000)+' кг</small>':''}</span>`,`openCalc('${x.id}')`,'item')
+ }).join('')
+ return btn('Назад',"if(history.length>1)history.back();else go('point/"+point+"')",'bare section','back')+
+ `<h1>Калькулятор</h1><p>${esc(p.name)}</p><div class="card"><div class="line"><small>Позиция</small><small>Без тары</small></div>${rows||empty('Добавь позиции в настройках точки')}</div>`+
+ btn('Настроить позиции и тару','tareSettings()','full','edit')+
+ (p.products.some(x=>grossFor(x)!==undefined)?btn('Очистить результаты','resetWeights()','bare full muted'):'')
+}
+function openCalc(id){
+ const x=current().products.find(x=>x.id===id), prev=grossFor(x)
+ popup(esc(x.name),`<form onsubmit="takeWeight(event,'${id}')"><label>Общий вес с тарой, г<input class="bigWeight" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" autofocus id="gross" required maxlength="16" placeholder="0" value="${prev??''}"></label><small>Вычтем тару · ${num(totalTare(x))} г</small><p class="minus" id="weightError" role="alert"></p><button class="primary full">ОК</button></form>`+(prev!==undefined?btn('Очистить вес',`readings.delete(point+'/${id}');modal.close();draw()`,'full bare minus'):''))
+ $('gross').focus();$('gross').select()
+}
+function takeWeight(e,id){
+ e.preventDefault()
+ const x=current().products.find(x=>x.id===id),raw=val('gross')
+ try{netWeight(raw,x)}catch(err){$('weightError').textContent=err.message;return}
+ readings.set(point+'/'+id,raw);modal.close();draw()
+}
+function tareSettings(){
+ const p=current()
+ popup('Позиции и тара',`<p class="muted">${esc(p.name)}</p>`+btn('Добавить позицию','productSettings()','primary full','add')+
+ p.products.map(x=>btn(`<span class="grow">${esc(x.name)}</span><b>${num(totalTare(x))} г</b>${icon('edit')}`,`productSettings('${x.id}')`,'item')).join('')+btn('Готово','modal.close()','full'))
+}
+function tareInput(t,i){
+ return `<div class="row"><label class="grow">Вес пустой тары, г<input class="tare" inputmode="decimal" required maxlength="16" value="${t}"></label>${i?ib('close',"this.parentElement.remove()",'Убрать тару'):''}</div>`
+}
+function productSettings(id){
+ const x=current().products.find(x=>x.id===id)||{name:'',tares:[0]}
+ popup(id?'Настройки позиции':'Новая позиция',`<form onsubmit="storeProduct(event,'${id||''}')"><label>Название<input id="pn" maxlength="80" required value="${esc(x.name)}" placeholder="Например, кофе в зернах"></label><div id="tares">${x.tares.map(tareInput).join('')}</div><small>Для позиции без тары укажи 0. Если ёмкостей несколько, вычтем их суммарный вес.</small>${btn('Ещё ёмкость',"$('tares').insertAdjacentHTML('beforeend',tareInput(0,1))",'full','add')}<p class="minus" id="productError" role="alert"></p><button class="primary full">Сохранить</button></form>`+btn('Назад к списку','tareSettings()','full bare')+(id?btn('Удалить позицию',`dropProduct('${id}')`,'full bare minus'):''))
+}
+function storeProduct(e,id){
+ e.preventDefault()
+ const name=val('pn'),tares=Array.from(modal.querySelectorAll('.tare'),el=>parse(el.value.trim())),pid=point
+ if(!name||tares.some(n=>!(n>=0&&n<1e9)))return $('productError').textContent='Проверь название и вес каждой ёмкости.'
+ if(current().products.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))return $('productError').textContent='Такая позиция уже есть.'
+ save(d=>{const products=d.points.find(p=>p.id===pid).products
+ if(id)Object.assign(products.find(x=>x.id===id),{name,tares})
+ else products.push({id:uid(),name,tares,pack:1000})
+ },()=>refreshSettings(pid,id))
+}
+function refreshSettings(pid,id){readings.delete(pid+'/'+id);draw();if(pid===point)tareSettings()}
+function dropProduct(id){
+ const pid=point
+ if(confirm('Удалить позицию из калькулятора этой точки?'))save(d=>{let p=d.points.find(p=>p.id===pid);p.products=p.products.filter(y=>y.id!==id)},()=>refreshSettings(pid,id))
+}
 boot()
 </script></body></html>
