@@ -34,6 +34,49 @@ function valid(d){
 const id=x=>typeof x==='string'&&/^[a-f0-9-]{36}$/.test(x),name=x=>typeof x.name==='string'&&id(x.id)
 return d.points.every(p=>name(p)&&p.products.every(x=>name(x)&&Number.isFinite(x.pack)&&x.tares.every(Number.isFinite)))&&d.reports.every(r=>name(r)&&id(r.point)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.items.every(i=>typeof i.name==='string'&&['minus','plus'].includes(i.sign)&&Number.isFinite(i.qty)&&['кг','г','л','мл','шт','уп'].includes(i.unit)))
 }
+const standalone=()=>navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches
+// Scope installation handoff to a virtual path, so normal asset requests never carry it.
+function installCookie(value){
+ const original=location.href,state=history.state,path=new URL('./_install_transfer_/',original).pathname
+ try{
+  history.replaceState(state,'',path)
+  if(value!==undefined)document.cookie='__Secure-taktInstall='+value+'; Path='+path+'; Max-Age='+(value?3600:0)+'; Secure; SameSite=Strict'
+  const token=document.cookie.split('; ').find(c=>c.startsWith('__Secure-taktInstall='))?.split('=')[1]
+  return pattern.test(token)?token:null
+ }catch{return null}
+ finally{if(location.href!==original)history.replaceState(state,'',original)}
+}
+function prepareInstall(){
+ if(standalone()){installCookie('');return}
+ if(version&&localStorage.getItem(storage)===key)installCookie(key)
+}
+function connectJournal(){
+ popup('Подключить журнал','<p>В приложении с твоими точками нажми «Журнал» → «Скопировать личную ссылку».</p><form onsubmit="importJournal(event)"><label>Личная ссылка<input id="privateLink" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь сюда ссылку" required></label><p class="minus" role="alert" id="linkError"></p><button class="primary full">Подключить</button></form>'+btn('Отмена','modal.close()','bare full'))
+ $('privateLink').focus()
+}
+async function importJournal(e){
+ e.preventDefault()
+ const error=$('linkError'),button=e.target.querySelector('button'),field=$('privateLink')
+ let url
+ try{url=new URL(field.value.trim())}catch{}
+ const token=url?.hash.slice(6)
+ if(!url||url.origin!==location.origin||url.pathname!==new URL('./',location.href).pathname||!url.hash.startsWith('#join/')||!pattern.test(token)){
+  error.textContent='Вставь полную личную ссылку из меню «Журнал». Обычная ссылка на приложение не подойдёт.';return
+ }
+ button.disabled=true;error.textContent='Проверяем журнал…'
+ try{
+  const incoming=await rpc(token)
+  if(!modal.open||field!==$('privateLink'))return
+  if(!incoming.version||!valid(incoming.payload)){error.textContent='Журнал не найден. Проверь личную ссылку.';return}
+  if(token===key){error.textContent='Этот журнал уже подключён.';return}
+  if(version&&!confirm('В другом журнале точек: '+incoming.payload.points.length+'. Переключиться? Для возврата понадобится личная ссылка на текущий журнал.')){error.textContent='';return}
+  field.value='';draft=null;point=null;readings.clear();day=today()
+  await openBook(token,true,incoming)
+  modal.close();note('Журнал подключён')
+ }catch{error.textContent='Не удалось подключиться. Проверь интернет и повтори.'}
+ finally{button.disabled=false}
+}
+modal.addEventListener('close',()=>{const input=$('privateLink');if(input)input.value=''})
 async function boot(){
 try{
 let saved=localStorage.getItem(storage),incoming=location.hash.startsWith('#join/')?location.hash.slice(6):null
@@ -42,19 +85,27 @@ if(incoming&&incoming!==saved&&saved){
 let old=await rpc(saved)
 if(old.version>0){app.innerHTML=brand+'<h2 class="section">На устройстве уже есть журнал</h2><p>Сохрани ссылку на текущий журнал, чтобы вернуться к нему позже. Журналы не объединяются.</p>'+btn('Скопировать текущую ссылку','copyLink()','full')+btn('Открыть другой журнал','switchBook()','primary full')+btn('Отмена','cancelJoin()','full');key=saved;return}
 }
+if(!incoming&&standalone()){
+ const transferred=installCookie()
+ if(transferred&&transferred!==saved){
+  if(saved){const old=await rpc(saved);if(old.version>0){await openBook(saved,false,old);return}}
+  const remote=await rpc(transferred)
+  if(remote.version>0){await openBook(transferred,false,remote);return}
+ }
+}
 await openBook(incoming||saved||Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join(''),!!incoming)
 }catch{failure()}
 }
 function failure(){app.innerHTML=brand+'<h2 class="section">Не удалось открыть журнал</h2><p>Проверь интернет, доступ к хранилищу браузера и личную ссылку.</p>'+btn('Повторить','location.reload()','primary full')+(location.hash.startsWith('#join/')?btn('Вернуться','cancelJoin()','full'):'')}
 function cancelJoin(){location.replace(location.pathname+location.search+'#home');location.reload()}
 async function switchBook(){try{await openBook(location.hash.slice(6),true)}catch{failure()}}
-async function openBook(k,join){
+async function openBook(k,join,loaded){
 if(!pattern.test(k))throw Error()
-const data=await rpc(k)
+const data=loaded||await rpc(k)
 if(!Number.isInteger(data.version)||data.version&&!valid(data.payload))throw Error()
 localStorage.setItem(storage,k);key=k
 if(join)history.replaceState(null,'',location.pathname+location.search)
-version=data.version;db=data.payload||{points:[],reports:[]};draw()
+version=data.version;db=data.payload||{points:[],reports:[]};draw();prepareInstall()
 }
 async function save(change,after){
 if(busy)return
@@ -64,12 +115,15 @@ if(localStorage.getItem(storage)!==key)throw Error()
 const data=await rpc(key,version,next)
 if(data.conflict){alert('Журнал изменён на другом устройстве. Сохрани текст правок и обнови страницу.');return}
 if(data.version!==version+1)throw Error()
-db=next;version=data.version;modal.close();busy=false;after();note('Сохранено')
+db=next;version=data.version;modal.close();busy=false;after();prepareInstall();note('Сохранено')
 }catch{alert('Не удалось сохранить. Проверь интернет и повтори.')}finally{busy=false}
 }
-function profile(){popup('Мой журнал','<p>Данные хранятся в Supabase. Этот браузер запомнил доступ.</p><p class="full">Сохрани личную ссылку для другого устройства или восстановления после очистки браузера. Любой, у кого она есть, сможет читать и менять записи.</p>'+btn('Скопировать личную ссылку','copyLink()','primary full','copy')+btn('Обновить данные','location.reload()','full'))}
+function profile(){
+ popup('Мой журнал','<p>Точек в журнале · '+db.points.length+'</p>'+(version?'<p class="full">Личная ссылка даёт доступ к записям. Храни её в надёжном месте.</p>'+btn('Скопировать личную ссылку','copyLink()','primary full','copy'):'')+btn('Подключить журнал','connectJournal()',version?'full':'primary full')+btn('Обновить данные','location.reload()','full')+(!standalone()&&version?'<small class="full">Перед установкой скопируй личную ссылку. Если ярлык откроется без точек, нажми «Подключить журнал» и вставь её.</small>':''))
+ prepareInstall()
+}
 async function copyLink(){
-const url=location.origin+location.pathname+'?v=journal1#join/'+key
+const url=new URL('./',location.href).href+'?v=install2#join/'+key
 try{await navigator.clipboard.writeText(url);modal.close();note('Личная ссылка скопирована')}catch{prompt('Сохрани личную ссылку в надёжном месте',url)}
 }
 const current=()=>db.points.find(p=>p.id===point),active=()=>db.points.filter(p=>!p.hidden),reports=()=>db.reports.slice().sort((a,b)=>b.date.localeCompare(a.date)),findReport=id=>db.reports.find(r=>r.id===id)
@@ -102,7 +156,7 @@ function home(){
 let m=day.slice(0,7),first=new Date(m+'-01T12:00'),month=fmt(m+'-01',{month:'long',year:'numeric'}).replace(' г.',''),rows=reports().filter(r=>r.date.startsWith(m)),count=active().filter(p=>rows.some(r=>r.point===p.id)).length,total=active().length
 let cells='<span></span>'.repeat((first.getDay()+6)%7)
 while(iso(first).startsWith(m)){let s=iso(first);cells+=btn(first.getDate(),`day='${s}';draw()`,[s===day?'active':'',s===today()?'today':'',rows.some(r=>r.date===s)?'done':''].join(' '));first.setDate(first.getDate()+1)}
-return `<div class="hero"><small>Проверено точек за месяц</small><div class="line"><div><strong>${count}</strong> из ${total}</div><span>Ревизий · ${rows.length}</span></div><div class="track"><div style="width:${100*count/(total||1)}%"></div></div>${btn(total?'Отметить ревизию':'Добавить точку',total?'pick()':'editPoint(false)','light full','add')}</div>
+return (version===0?'<div class="card"><h2>Уже есть точки?</h2><p class="muted">Открой свой журнал по личной ссылке. Повторно добавлять точки не нужно.</p>'+btn('Подключить журнал','connectJournal()','primary full')+'</div>':'')+`<div class="hero"><small>Проверено точек за месяц</small><div class="line"><div><strong>${count}</strong> из ${total}</div><span>Ревизий · ${rows.length}</span></div><div class="track"><div style="width:${100*count/(total||1)}%"></div></div>${btn(total?'Отметить ревизию':'Добавить точку',total?'pick()':'editPoint(false)','light full','add')}</div>
 <div class="card"><div class="line">${ib('back','shift(-1)','Предыдущий месяц')}<h2>${month[0].toUpperCase()+month.slice(1)}</h2>${ib('next','shift(1)','Следующий месяц')}</div><div class="grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<small>'+x+'</small>').join('')}${cells}</div></div>
 <div class="line section"><h2>${fmt(day,{day:'numeric',month:'long'})}</h2>${btn('Сегодня','day=today();draw()','bare muted')}</div>${list(rows.filter(r=>r.date===day))}`
 }
