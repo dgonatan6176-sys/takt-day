@@ -6,12 +6,12 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#18362e;font:16px/1.45 system-ui,sans-serif;--pine:#103d32;--lime:#d1f58a;--line:#e4e9e1;--muted:#62746b}main{max-width:620px;margin:auto;padding:20px 16px 128px}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;background:#eff2ec;padding:11px 14px;min-width:0}button{cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}button:active{transform:scale(.97)}input,select{width:100%;margin-top:5px;background:white;border:1px solid #dce3db}label,small,.muted{display:block;color:var(--muted);font-size:13px}input,select{color:#143a2f;font-size:16px}label{margin:12px 0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px;line-height:1.15;margin:24px 0 16px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:17px}b,strong,h1,h2,h3{font-weight:620}b,h1,h2,p,span{overflow-wrap:anywhere}svg{width:21px;height:21px;flex:none;vertical-align:middle}.row,header,.line{display:flex;align-items:center;gap:10px}.line,header{justify-content:space-between}.grow{flex:1;min-width:0}.full{width:100%;margin-top:12px}.primary,.hero{background:var(--pine);color:white}.primary{padding:14px}.light{background:var(--lime);color:var(--pine)}.bare{background:none;padding:6px;min-width:42px}.card,.hero{padding:18px;border-radius:24px;margin-top:14px}.card{background:white;border:1px solid var(--line)}.hero{position:relative;overflow:hidden;padding:22px}.hero>*{position:relative}.hero:before{content:'';position:absolute;right:-43px;top:-85px;width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#a4d5a633 9px 10px)}.hero small{color:#c6dbcd}.hero strong{font-size:44px;letter-spacing:-2px;color:var(--lime)}.track{height:6px;background:#ffffff29;border-radius:10px;margin:12px 0}.track div{height:100%;background:var(--lime);border-radius:10px}.brand{font-size:25px;letter-spacing:-1px;font-weight:700}.logo{background:#0b3b31;border-radius:12px;width:38px;height:38px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.grid small{padding:10px 0}.grid button{padding:0;min-height:39px;font-size:15px;position:relative;border-radius:13px;background:transparent}.grid .done{background:#e2f5c2}.grid .today{box-shadow:inset 0 0 0 1px #55806a}.grid .active{color:white;background:var(--pine)}.done:after{content:'';width:4px;height:4px;background:currentColor;border-radius:50%;position:absolute;bottom:3px}nav{display:flex;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));width:min(94%,560px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:25px;padding:7px;box-shadow:0 10px 38px #12392718}nav button{min-width:0;flex:1;background:none;font-size:12px;flex-direction:column;gap:3px;border-radius:19px;padding:9px 2px;color:var(--muted)}nav .on{background:#e9f6d5;color:var(--pine)}.item{width:100%;display:flex;justify-content:flex-start;text-align:left;background:none;padding:14px 0;gap:12px;border-radius:0}.item+.item,.rule{border-top:1px solid var(--line)}.badge{background:#edf4e5;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;flex:none}.minus{color:#ac402e}.plus{color:#207554}.negative{background:#fce5de;color:#932d20}.positive{background:#d9f4d8;color:#135933}.section{margin:24px 0 10px}.empty{padding:20px 4px;color:var(--muted);text-align:center;font-size:14px}.qty{font-variant-numeric:tabular-nums;white-space:nowrap}.sheet{animation:appear .24s ease-out}dialog{border:none;border-radius:26px;padding:20px;color:inherit;background:#f5f6ef;width:min(94%,480px)}dialog::backdrop{background:#0d281f70}#msg{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:5;background:#202e28;color:white;border-radius:16px;padding:12px 20px;width:max-content;max-width:90%}#msg:empty{display:none}.paper{border-top:6px solid var(--pine);padding:22px}.paper .line{padding:10px 0}.paper h3{margin:20px 0 6px}.auth{margin:8vh auto 0;max-width:420px}.auth h1{font-size:38px}.auth .hero{padding:32px 24px}.auth .hero svg{color:var(--lime);width:46px;height:46px}.sync{font-size:13px}.stack{display:grid;gap:10px}.fit{width:90px}input[type=date]{min-height:48px;display:block}button:disabled{opacity:.55} @keyframes appear{from{opacity:.4;transform:translateY(5px)}}@media(max-width:370px){main{padding-inline:10px}.card{padding:12px}.row{gap:6px}button{padding-inline:10px}}
-.result{border-radius:13px;font-size:14px;padding:8px 12px;color:#405f53;background:#eff4ed;text-align:right;font-variant-numeric:tabular-nums;max-width:51%}.ready{background:#e5f7c7;font-weight:650;font-size:17px}.bigWeight{font-size:30px;font-weight:560;text-align:center;padding:18px}dialog{max-height:88dvh;overflow:auto}dialog[open]{animation:appear .18s ease-out}.item small{margin-top:3px}.item .result small{font-weight:450}#weightError,#productError{font-size:14px;margin-top:8px}dialog h2{overflow-wrap:anywhere;min-width:0}.group{background:white;border:1px solid var(--line);border-radius:17px;margin:9px 0;padding:0 15px}.group summary{padding:16px 0;font-weight:600;cursor:pointer}.group summary small{float:right;padding:2px 8px;background:#edf3e6;border-radius:12px}.stock{border-top:1px solid var(--line)}.stock .result{min-width:45px;text-align:center}.finder{margin:12px 0 4px;position:sticky;top:6px;z-index:1;box-shadow:0 3px 12px #163c3110}nav{z-index:2}dialog .finder{top:-12px}dialog .group summary{font-size:15px}.group .item small{font-weight:400}@media(max-width:365px){nav button{font-size:11px;letter-spacing:-.3px}}.stock .result{font-size:13px;font-variant-numeric:tabular-nums}.group summary{overflow-wrap:anywhere}</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
+.result{border-radius:13px;font-size:14px;padding:8px 12px;color:#405f53;background:#eff4ed;text-align:right;font-variant-numeric:tabular-nums;max-width:51%}.ready{background:#e5f7c7;font-weight:650;font-size:17px}.bigWeight{font-size:30px;font-weight:560;text-align:center;padding:18px}dialog{max-height:88dvh;overflow:auto}dialog[open]{animation:appear .18s ease-out}.item small{margin-top:3px}.item .result small{font-weight:450}#weightError,#productError{font-size:14px;margin-top:8px}dialog h2{overflow-wrap:anywhere;min-width:0}.group{background:white;border:1px solid var(--line);border-radius:17px;margin:9px 0;padding:0 15px}.group summary{padding:16px 0;font-weight:600;cursor:pointer}.group summary small{float:right;padding:2px 8px;background:#edf3e6;border-radius:12px}.stock{border-top:1px solid var(--line)}.stock .result{min-width:45px;text-align:center}.finder{margin:12px 0 4px;position:sticky;top:6px;z-index:1;box-shadow:0 3px 12px #163c3110}nav{z-index:2}dialog .finder{top:-12px}dialog .group summary{font-size:15px}.group .item small{font-weight:400}@media(max-width:365px){nav button{font-size:11px;letter-spacing:-.3px}}.stock .result{font-size:13px;font-variant-numeric:tabular-nums}.group summary{overflow-wrap:anywhere}.sortLine{padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;gap:4px}.sortLine .bare{min-width:36px}.sortLine button:disabled{opacity:.18}.grip{touch-action:none;user-select:none;cursor:grab;font-size:26px;line-height:45px;padding:0 10px}.lifting{background:#dff4bd;border-radius:12px}.sortActions{position:sticky;bottom:-20px;background:#f5f6ef;padding-bottom:15px}.counted{padding:12px 0}.calcActions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:8px}.calcActions button{font-size:14px}</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
 <meta name="referrer" content="no-referrer">
 <script>
 'use strict'
 const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const paths={stock:'M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM11 6h10M11 12h10M11 18h10',logo:'M5 8v9M12 3v18M19 6v12',cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',file:'M5 3h10l4 4v14H5zM9 10h6m-6 4h6m-6 4h3',add:'M12 4v16M4 12h16',next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',close:'M5 5l14 14M5 19 19 5',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',calc:'M4 2h16v20H4zM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2',user:'M4 21a8 8 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',check:'M4 12l5 5L20 6',copy:'M8 8h12v13H8zM4 16V3h11'}
+const paths={up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',sort:'M4 3v18m-3-3 3 3 3-3M11 5h10M11 12h8M11 19h6',stock:'M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM11 6h10M11 12h10M11 18h10',logo:'M5 8v9M12 3v18M19 6v12',cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',file:'M5 3h10l4 4v14H5zM9 10h6m-6 4h6m-6 4h3',add:'M12 4v16M4 12h16',next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',close:'M5 5l14 14M5 19 19 5',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',calc:'M4 2h16v20H4zM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2',user:'M4 21a8 8 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',check:'M4 12l5 5L20 6',copy:'M8 8h12v13H8zM4 16V3h11'}
 function icon(k){return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
 const brand=`<div class="row brand"><img class="logo" src="./takt-180.png" alt="">Такт</div>`
 const btn=(label,action,cls='',i='')=>`<button type="button" class="${cls}" onclick="${action}">${i?icon(i):''}${label}</button>`
@@ -30,9 +30,12 @@ if(!r.ok)throw Error('server')
 return await r.json()
 }finally{clearTimeout(timeout)}
 }
+function validCounts(r){
+ return r.counts===undefined||Array.isArray(r.counts)&&r.counts.every(g=>Array.isArray(g)&&typeof g[0]==='string'&&Array.isArray(g[1])&&g[1].every(v=>Array.isArray(v)&&typeof v[0]==='string'&&['г','шт'].includes(v[1])&&v.length===5&&v.slice(2).every(Number.isFinite)))
+}
 function valid(d){
 const id=x=>typeof x==='string'&&/^[a-f0-9-]{36}$/.test(x),name=x=>typeof x.name==='string'&&id(x.id)
-return d.points.every(p=>name(p)&&p.products.every(x=>name(x)&&Number.isFinite(x.pack)&&x.tares.every(Number.isFinite)))&&d.reports.every(r=>name(r)&&id(r.point)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.items.every(i=>typeof i.name==='string'&&['minus','plus'].includes(i.sign)&&Number.isFinite(i.qty)&&['кг','г','л','мл','шт','уп'].includes(i.unit)))
+return d.points.every(p=>name(p)&&p.products.every(x=>name(x)&&Number.isFinite(x.pack)&&x.tares.every(Number.isFinite)))&&d.reports.every(r=>validCounts(r)&&name(r)&&id(r.point)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.items.every(i=>typeof i.name==='string'&&['minus','plus'].includes(i.sign)&&Number.isFinite(i.qty)&&['кг','г','л','мл','шт','уп'].includes(i.unit)))
 }
 const standalone=()=>navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches
 // Scope installation handoff to a virtual path, so normal asset requests never carry it.
@@ -105,7 +108,7 @@ const data=loaded||await rpc(k)
 if(!Number.isInteger(data.version)||data.version&&!valid(data.payload))throw Error()
 localStorage.setItem(storage,k);key=k
 if(join)history.replaceState(null,'',location.pathname+location.search)
-version=data.version;db=data.payload||{points:[],reports:[]};draw();prepareInstall()
+version=data.version;db=data.payload||{points:[],reports:[]};restoreInputs();draw();prepareInstall()
 }
 async function save(change,after){
 if(busy)return
@@ -131,25 +134,26 @@ function go(hash){if(busy)return;if(location.hash==='#'+hash)draw();else locatio
 window.onhashchange=()=>{if(location.hash.startsWith('#join/'))return location.reload();if(db){modal.close();draw();scrollTo(0,0)}}
 function draw(){
 let [page,id]=location.hash.slice(1).split('/')
-if(page==='point'&&db.points.some(p=>p.id===id))point=id;else if(!['history','products','points','report','weigh','edit','new'].includes(page))page='home'
-if(['new','weigh'].includes(page)&&!db.points.some(p=>p.id===id)||['report','edit'].includes(page)&&!findReport(id))page='home'
+if(page==='point'&&db.points.some(p=>p.id===id))point=id;else if(!['counts','history','products','points','report','weigh','edit','new'].includes(page))page='home'
+if(['new','weigh'].includes(page)&&!db.points.some(p=>p.id===id)||['counts','report','edit'].includes(page)&&!findReport(id))page='home'
 if(['weigh','new'].includes(page))point=id
 let body
 switch(page){
 case 'products':body=productPage(id);break
 case 'points':body='<h1>Точки</h1>'+btn('Добавить точку','editPoint(false)','primary full','add')+places(active())+(db.points.some(x=>x.hidden)?'<h3 class="section">Архив</h3>'+places(db.points.filter(p=>p.hidden)):'');break
-case 'point':body=back('Точки','points')+`<div class="line"><h1>${esc(current().name)}</h1>${btn('Настройки','editPoint(true)','bare sync','edit')}</div>`+btn('Новая ревизия',`start('${id}')`,'primary full','add')+btn('Калькулятор веса',`go('weigh/${id}')`,'light full','calc')+'<h2 class="section">История точки</h2>'+list(reports().filter(r=>r.point===id));break
+case 'point':body=back('Точки','points')+`<div class="line"><h1>${esc(current().name)}</h1>${btn('Настройки','editPoint(true)','bare sync','edit')}</div>`+btn(pending(id)?'Продолжить ревизию':'Новая ревизия',`start('${id}')`,'primary full','add')+btn('Калькулятор веса',`go('weigh/${id}')`,'light full','calc')+'<h2 class="section">История точки</h2>'+list(reports().filter(r=>r.point===id));break
 case 'history':body='<h1>Все ревизии</h1>'+list(reports());break
+case 'counts':body=countsPage(findReport(id));break
 case 'report':body=showReport(findReport(id));break
 case 'weigh':body=weigh();break
 case 'edit':case 'new':body=editor(page,id);break
 default:body=home()
 }
-tab=page==='products'?'products':page==='home'?page:['history','report'].includes(page)?'history':'points'
+tab=page==='products'?'products':page==='home'?page:['counts','history','report'].includes(page)?'history':'points'
 app.innerHTML=`<header>${brand}${btn('Журнал','profile()','bare sync','file')}</header><div class="sheet">${body}</div><nav>${[['home','cal','Календарь'],['points','pin','Точки'],['products','stock','Позиции'],['history','file','Отчёты']].map(([k,i,l])=>btn(l,`go('${k}')`,tab===k?'on':'',i)).join('')}</nav>`
 }
 function back(l,k){return btn(l,`go('${k}')`,'bare section','back')}
-function list(rows){return rows.length?'<div class="card">'+rows.map(r=>btn(`<span class="badge">${icon('file')}</span><span class="grow">${esc(r.name)}<small>${fmt(r.date)} · Позиций: ${r.items.length}</small></span>${icon('next')}`,`go('report/${r.id}')`,'item')).join('')+'</div>':empty('Ревизий пока нет')}
+function list(rows){return rows.length?'<div class="card">'+rows.map(r=>btn(`<span class="badge">${icon('file')}</span><span class="grow">${esc(r.name)}<small>${fmt(r.date)} · Расхождений: ${r.items.length}${countSize(r)?' · Подсчитано: '+countSize(r):''}</small></span>${icon('next')}`,`go('report/${r.id}')`,'item')).join('')+'</div>':empty('Ревизий пока нет')}
 function places(rows,choose=false){return rows.length?'<div class="card">'+rows.map(p=>{let last=reports().find(r=>r.point===p.id);return btn(`<span class="badge">${icon('pin')}</span><span class="grow">${esc(p.name)}<small>${last?'Последняя · '+fmt(last.date):'Ещё не проверяли'}</small></span>${icon('next')}`,choose?`start('${p.id}',true)`:`go('point/${p.id}')`,'item')}).join('')+'</div>':empty('Добавь первую точку, чтобы начать')}
 function shift(n){let d=new Date(day+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+n);day=iso(d);draw()}
 function home(){
@@ -165,28 +169,136 @@ function editPoint(edit){let p=edit?current():null;popup(edit?'Настройк�
 function archive(){save(d=>{let p=d.points.find(x=>x.id===point);p.hidden=!p.hidden},()=>go('points'))}
 function putPoint(e,edit){e.preventDefault();let name=val('place'),id=edit?point:uid();if(!name)return
 save(d=>{if(edit)d.points.find(p=>p.id===id).name=name;else d.points.push({id,name,products:[{id:uid(),name:'Кофе в зернах',pack:1000,tares:[540]}]})},()=>go('point/'+id))}
-function start(id,selected=false){modal.close();draft={id:uid(),point:id,name:db.points.find(p=>p.id===id).name,date:selected?day:today(),items:[]};go('new/'+id)}
+function start(id,selected=false){modal.close();point=id;draft=newDraft(id,selected?day:today());remember();go('new/'+id)}
 function editor(page,id){
 if(page==='edit'&&draft?.id!==id)draft=structuredClone(findReport(id))
-if(page==='new'&&(!draft||draft.point!==id||findReport(draft.id)))draft={id:uid(),point,name:current().name,date:today(),items:[]}
+if(page==='new'&&(!draft||draft.point!==id||findReport(draft.id)))draft=newDraft(id)
 point=draft.point
-return back(draft.name,'point/'+point)+`<h2>${page==='new'?'Новая ревизия':'Изменить отчёт'}</h2><label>Дата проведения<input id="date" type="date" max="${today()}" value="${draft.date}" onchange="draft.date=this.value"></label>${btn('Калькулятор веса',`go('weigh/${point}')`,'full light','calc')}<h2 class="section">Расхождения</h2><small>Добавь только значимые отклонения из iikoChain.</small>${draft.items.map((x,i)=>btn(`<span class="grow">${esc(x.name)}</span><span class="${x.sign} qty">${amount(x)}</span>${icon('edit')}`,`entry(${i})`,'item')).join('')}${btn('Добавить позицию','entry(-1)','full','add')}${btn('Завершить и открыть отчёт','finish()','primary full','check')}`
+return back(esc(draft.name),'point/'+point)+`<h2>${page==='new'?'Новая ревизия':'Изменить отчёт'}</h2><label>Дата проведения<input id="date" type="date" max="${today()}" value="${esc(draft.date)}" onchange="draft.date=this.value;if(!findReport(draft.id)&&this.value)remember()"></label>${page==='edit'?countsLink(draft):btn('Калькулятор · '+progressText(),`go('weigh/${point}')`,'full light','calc')+orderButton()+'<small>Черновик хранится на этом устройстве. После завершения подсчёты будут доступны в истории.</small>'}<h2 class="section">Расхождения</h2><small>Добавь только значимые отклонения из iikoChain.</small>${draft.items.map((x,i)=>btn(`<span class="grow">${esc(x.name)}</span><span class="${x.sign} qty">${amount(x)}</span>${icon('edit')}`,`entry(${i})`,'item')).join('')}${btn('Добавить позицию','entry(-1)','full','add')}${btn(page==='edit'?'Сохранить отчёт':'Завершить и сохранить','finish()','primary full','check')}`
 }
 function suggestUnit(name){const x=current().products.find(x=>normalize(x.name)===normalize(name));if(x)$('unit').value=pieces(x)?'шт':'г'}
 function entry(i){let x=draft.items[i]||{sign:'minus',unit:'кг'}
-popup(i<0?'Новая позиция':'Изменить позицию',`<form onsubmit="putItem(event,${i})"><label>Позиция<input list="names" autofocus required maxlength="80" id="product" oninput="suggestUnit(this.value)" placeholder="Кофе в зернах" value="${esc(x.name||'')}"></label><datalist id="names">${[...new Set([...current().products,...db.reports.flatMap(r=>r.items)].map(x=>x.name))].map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><div class="row"><button id="minus" type="button" class="grow" onclick="sign('minus')">− Недостача</button><button type="button" id="plus" class="grow" onclick="sign('plus')">+ Излишек</button></div><input id="direction" type="hidden"><div class="row"><label class="grow">Разница<input required inputmode="decimal" id="amount" placeholder="0,000" value="${x.qty||''}"></label><label class="fit">Ед. изм.<select id="unit">${['кг','г','л','мл','шт','уп'].map(u=>`<option ${u===x.unit?'selected':''}>${u}</option>`).join('')}</select></label></div><button class="primary full">Сохранить позицию</button></form>`+(i>=0?btn('Удалить позицию',`draft.items.splice(${i},1);modal.close();draw()`,'full minus'):''));sign(x.sign)}
+popup(i<0?'Новая позиция':'Изменить позицию',`<form onsubmit="putItem(event,${i})"><label>Позиция<input list="names" autofocus required maxlength="80" id="product" oninput="suggestUnit(this.value)" placeholder="Кофе в зернах" value="${esc(x.name||'')}"></label><datalist id="names">${[...new Set([...current().products,...db.reports.flatMap(r=>r.items)].map(x=>x.name))].map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><div class="row"><button id="minus" type="button" class="grow" onclick="sign('minus')">− Недостача</button><button type="button" id="plus" class="grow" onclick="sign('plus')">+ Излишек</button></div><input id="direction" type="hidden"><div class="row"><label class="grow">Разница<input required inputmode="decimal" id="amount" placeholder="0,000" value="${x.qty||''}"></label><label class="fit">Ед. изм.<select id="unit">${['кг','г','л','мл','шт','уп'].map(u=>`<option ${u===x.unit?'selected':''}>${u}</option>`).join('')}</select></label></div><button class="primary full">Сохранить позицию</button></form>`+(i>=0?btn('Удалить позицию',`draft.items.splice(${i},1);if(!findReport(draft.id))remember();modal.close();draw()`,'full minus'):''));sign(x.sign)}
 function sign(s){$('direction').value=s;$('minus').className='grow '+(s==='minus'?'negative':'');$('plus').className='grow '+(s==='plus'?'positive':'')}
 const parse=s=>/^\d+(?:[.,]\d{1,6})?$/.test(s)?Number(s.replace(',','.')):NaN
-function putItem(e,i){e.preventDefault();let x={name:val('product'),qty:parse(val('amount')),unit:val('unit'),sign:val('direction')};if(!x.name||!(x.qty>0&&x.qty<1e9))return alert('Введи название и положительную величину расхождения');draft.items[i<0?draft.items.length:i]=x;modal.close();draw()}
+function putItem(e,i){e.preventDefault();let x={name:val('product'),qty:parse(val('amount')),unit:val('unit'),sign:val('direction')};if(!x.name||!(x.qty>0&&x.qty<1e9))return alert('Введи название и положительную величину расхождения');draft.items[i<0?draft.items.length:i]=x;if(!findReport(draft.id))remember();modal.close();draw()}
 function finish(){if(!$('date').value||!$('date').checkValidity())return note('Выбери дату не позднее сегодняшней')
-draft.date=val('date');let r=structuredClone(draft)
-save(d=>{d.reports=[r,...d.reports.filter(x=>x.id!==r.id)]},()=>{day=r.date;clearPoint(r.point);draft=null;go('report/'+r.id)})}
+draft.date=val('date');let r=structuredClone(draft),fresh=!findReport(r.id);if(fresh)r.counts=snapshotCounts()
+save(d=>{d.reports=[r,...d.reports.filter(x=>x.id!==r.id)]},()=>{day=r.date;if(fresh){clearPoint(r.point);localStorage.removeItem(pendingKey(r.point))}draft=null;go('report/'+r.id)})}
 function amount(x){return (x.sign==='minus'?'−':'+')+num(x.qty)+' '+x.unit}
 const groups=[['minus','Недостача'],['plus','Излишки']]
 function reportText(r){let lines=['Ревизия · '+r.name,fmt(r.date)];for(let [s,t] of groups){let a=r.items.filter(x=>x.sign===s);if(a.length)lines.push('',(s==='minus'?'🔴 ':'🟢 ')+t,...a.map(x=>'• '+x.name+'   '+amount(x)))}if(!r.items.length)lines.push('','Без значимых расхождений');return lines.join('\n')}
-function showReport(r){return back('К точке','point/'+r.point)+`<div class="card paper"><small>РЕВИЗИЯ · ${fmt(r.date)}</small><h1>${esc(r.name)}</h1>${groups.map(([s,t])=>{let a=r.items.filter(x=>x.sign===s);return a.length?`<h3 class="${s}">${t}</h3>`+a.map(x=>`<div class="line rule"><span>${esc(x.name)}</span><b class="qty ${s}">${amount(x)}</b></div>`).join(''):''}).join('')||'Без значимых расхождений'}</div><div class="row">${btn('Копировать',`send('${r.id}',false)`,'primary full','copy')}${btn('Поделиться',`send('${r.id}',true)`,'light full')}</div>${btn('Изменить',`go('edit/${r.id}')`,'full','edit')}${btn('Удалить ревизию',`removeReport('${r.id}')`,'bare full minus')}`}
-function removeReport(id){if(confirm('Удалить ревизию и её отчёт?'))save(d=>d.reports=d.reports.filter(x=>x.id!==id),()=>go('history'))}
+function showReport(r){return back('К точке','point/'+r.point)+countsLink(r)+`<div class="card paper"><small>РЕВИЗИЯ · ${fmt(r.date)}</small><h1>${esc(r.name)}</h1>${groups.map(([s,t])=>{let a=r.items.filter(x=>x.sign===s);return a.length?`<h3 class="${s}">${t}</h3>`+a.map(x=>`<div class="line rule"><span>${esc(x.name)}</span><b class="qty ${s}">${amount(x)}</b></div>`).join(''):''}).join('')||'Без значимых расхождений'}</div><div class="row">${btn('Копировать',`send('${r.id}',false)`,'primary full','copy')}${btn('Поделиться',`send('${r.id}',true)`,'light full')}</div>${btn('Изменить',`go('edit/${r.id}')`,'full','edit')}${btn('Удалить ревизию',`removeReport('${r.id}')`,'bare full minus')}`}
+function removeReport(id){if(confirm('Удалить ревизию, её подсчёты и отчёт?'))save(d=>d.reports=d.reports.filter(x=>x.id!==id),()=>go('history'))}
 async function send(id,share){let text=reportText(findReport(id));try{if(share&&navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Отчёт скопирован')}catch(e){if(e.name!=='AbortError')popup('Скопируй текст',`<textarea style="width:100%" rows="14">${esc(text)}</textarea>`)}}
+function orderedGroups(p){
+ const map=new Map()
+ for(const x of p.products){
+  const g=groupOf(x)
+  if(!map.has(g))map.set(g,[])
+  map.get(g).push(x)
+ }
+ const titles=[...new Set([...(Array.isArray(p.order)?p.order:[]),...map.keys()])]
+ return new Map(titles.filter(t=>map.has(t)).map(t=>[t,map.get(t)]))
+}
+let orderList=[],dragging
+function sortGroups(){
+ const p=current()
+ orderList=[...orderedGroups(p).keys()]
+ popup('Порядок групп',`<p class="muted">${esc(p.name)} · Перетащи за ручку или нажми стрелку</p><div id="sortList"></div><div class="row sortActions">${btn('Отмена','modal.close()','full')}${btn('Сохранить','commitOrder()','full primary')}</div>`)
+ const box=$('sortList')
+ box.innerHTML=orderList.map((t,i)=>`<div class="sortLine row" data-idx="${i}"><span class="grip" aria-hidden="true">⠿</span><span class="grow">${esc(t)}</span>${ib('up','stepGroup(this,-1)','Выше') }${ib('down','stepGroup(this,1)','Ниже')}</div>`).join('')
+ box.onpointerdown=e=>{
+  const handle=e.target.closest('.grip')
+  if(!handle||dragging||!e.isPrimary)return
+  e.preventDefault();dragging=handle.parentElement;dragging.classList.add('lifting');box.setPointerCapture(e.pointerId)
+ }
+ box.onpointermove=e=>{
+  if(!dragging)return
+  const rect=modal.getBoundingClientRect()
+  if(e.clientY<rect.top+55)modal.scrollTop-=14
+  if(e.clientY>rect.bottom-100)modal.scrollTop+=14
+  const before=[...box.children].find(el=>{if(el===dragging)return false;const b=el.getBoundingClientRect();return e.clientY<b.top+b.height/2})
+  if(dragging.nextElementSibling!==(before||null))box.insertBefore(dragging,before||null)
+ }
+ box.onlostpointercapture=box.onpointercancel=()=>{dragging?.classList.remove('lifting');dragging=null;syncArrows()}
+ dragging=null;syncArrows();modal.scrollTop=0
+}
+function syncArrows(){
+ const box=$('sortList')
+ if(box)for(const el of box.children){
+ const [up,down]=el.querySelectorAll('button')
+ up.disabled=el===box.firstElementChild;down.disabled=el===box.lastElementChild
+ }
+}
+function stepGroup(b,d){
+ const el=b.parentElement,box=el.parentElement
+ if(d<0&&el.previousElementSibling)box.insertBefore(el,el.previousElementSibling)
+ if(d>0&&el.nextElementSibling)box.insertBefore(el.nextElementSibling,el)
+ syncArrows();el.scrollIntoView({block:'nearest'})
+}
+function commitOrder(){
+ const pid=point,order=[...$('sortList').children].map(el=>orderList[el.dataset.idx])
+ save(d=>{d.points.find(p=>p.id===pid).order=order},draw)
+}
+function orderButton(){return orderedGroups(current()).size>1?btn('Порядок групп','sortGroups()','bare sync','sort'):''}
+const pendingKey=pid=>'takt.pending.v1.'+pid
+function pending(pid){
+ try{
+ const data=JSON.parse(localStorage.getItem(pendingKey(pid))||'null')
+ if(!data||typeof data.id!=='string'||data.point!==pid||!/^[-a-f0-9]{36}$/.test(data.id)||findReport(data.id)||!Array.isArray(data.items)||!Array.isArray(data.values)||!/^\d{4}-\d\d-\d\d$/.test(data.date))return null
+ if(!data.items.every(x=>typeof x.name==='string'&&Number.isFinite(x.qty)&&['minus','plus'].includes(x.sign)&&['кг','г','л','мл','шт','уп'].includes(x.unit)))return null
+ return data
+ }catch{return null}
+}
+function restoreInputs(){
+ readings.clear()
+ for(const p of db.points){
+  const saved=pending(p.id)
+  if(!saved)continue
+  for(const [id,raw,unit,tare] of saved.values){
+   const x=p.products.find(x=>x.id===id)
+   if(!x||typeof raw!=='string'||(pieces(x)?'шт':'г')!==unit||totalTare(x)!==tare)continue
+   try{netWeight(raw,x);readings.set(p.id+'/'+id,raw)}catch{}
+  }
+ }
+}
+function newDraft(pid,date=today()){
+ const p=db.points.find(p=>p.id===pid),prior=pending(pid)
+ return {id:prior?.id||uid(),point:pid,name:p.name,date:prior?.date||date,items:prior?.items||[]}
+}
+function remember(){
+ const p=current()
+ if(!p||localStorage.getItem(storage)!==key)return
+ const d=draft?.point===point&&!findReport(draft.id)?{...draft,date:draft.date||today()}:newDraft(point)
+ const values=p.products.filter(x=>grossFor(x)!==undefined).map(x=>[x.id,grossFor(x),pieces(x)?'шт':'г',totalTare(x)])
+ try{
+ if(!values.length&&!d.items.length&&d.date===today())localStorage.removeItem(pendingKey(point))
+ else localStorage.setItem(pendingKey(point),JSON.stringify({...d,values}))
+ }catch{alert('Не удалось сохранить черновик на устройстве. Заверши ревизию до закрытия страницы.')}
+}
+function snapshotCounts(){
+ const result=[]
+ for(const [title,products] of orderedGroups(current())){
+  const rows=[]
+  for(const x of products){
+   const raw=grossFor(x)
+   if(raw===undefined)continue
+   rows.push([x.name,pieces(x)?'шт':'г',netWeight(raw,x),parse(raw),pieces(x)?0:totalTare(x)])
+  }
+  if(rows.length)result.push([title,rows])
+ }
+ return result
+}
+function countSize(r){return (r.counts||[]).reduce((n,g)=>n+g[1].length,0)}
+function countsLink(r){
+ return countSize(r)?btn('Подсчёты · '+countSize(r),`go('counts/${r.id}')`,'light full','calc'):''
+}
+function countsPage(r){
+ return back('К отчёту','report/'+r.id)+`<h1>Подсчёты</h1><p>${esc(r.name)} · ${fmt(r.date)}</p><small>Позиций · ${countSize(r)}. Эти данные не отправляются логисту.</small>`+
+ (r.counts||[]).map(([title,rows])=>`<details class="group" open><summary>${esc(title)} <small>${rows.length}</small></summary>${rows.map(([name,unit,net,gross,tare])=>`<div class="line rule counted"><span class="grow">${esc(name)}${tare?`<small>${num(gross)} г − ${num(tare)} г тары</small>`:''}</span><b class="qty">${num(net)} ${unit}</b></div>`).join('')}</details>`).join('')
+}
+
 const readings=new Map()
 const totalTare=x=>Math.round(x.tares.reduce((sum,n)=>sum+n,0)*1e6)/1e6
 const grossFor=x=>readings.get(point+'/'+x.id)
@@ -199,7 +311,7 @@ function netWeight(raw,x){
  return Math.round((gross-tare)*1e6)/1e6
 }
 function clearPoint(id){for(const k of readings.keys())if(k.startsWith(id+'/'))readings.delete(k)}
-function resetWeights(){if(confirm('Очистить результаты подсчёта этой точки? Настройки тары сохранятся.')){clearPoint(point);draw()}}
+function resetWeights(){if(confirm('Очистить результаты подсчёта этой точки? Настройки тары сохранятся.')){clearPoint(point);remember();draw()}}
 const pieces=x=>x.unit==='шт'
 const groupOf=x=>typeof x.group==='string'&&x.group.trim()?x.group:'Другие позиции'
 const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim()
@@ -210,8 +322,7 @@ function productRow(x,settings){
  return btn(`<span class="grow">${esc(x.name)}<small>${settings&&x.code?'Код '+esc(x.code):info}</small></span><span class="result ${has&&!settings?'ready':''}">${settings?(pieces(x)?'шт':tare?'Тара '+num(tare)+' г':'г'):value}</span>`+(settings?icon('edit'):''),`${settings?'productSettings':'openCalc'}('${x.id}')`,'item')
 }
 function catalogue(settings){
- const groups=new Map()
- for(const x of current().products){const group=groupOf(x);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(x)}
+ const groups=orderedGroups(current())
  return `<input class="finder" type="search" placeholder="Поиск по названию или коду" aria-label="Найти позицию" oninput="filterList(this)"><div class="catalogue">${Array.from(groups,([title,items])=>`<details class="group" ontoggle="if(tab==='products')syncExpand()" data-group="${esc(title)}" ${groups.size===1?'open':''}><summary>${esc(title)} <small>${items.length}</small></summary>${items.map(x=>`<div class="stock" data-id="${x.id}" data-key="${esc(normalize(x.name+' '+(x.code||'')+' '+title))}">${productRow(x,settings)}</div>`).join('')}</details>`).join('')}<p class="empty" hidden>Ничего не найдено</p></div>`
 }
 function filterList(input){
@@ -230,12 +341,14 @@ function filterList(input){
 }
 function weigh(){
  const p=current()
+ if(!draft||draft.point!==point||findReport(draft.id))draft=newDraft(point)
  return btn('Назад',"if(history.length>1)history.back();else go('point/"+point+"')",'bare section','back')+
- `<div class="line"><h1>Калькулятор</h1>${ib('edit','tareSettings()','Настроить позиции и тару')}</div><p>${esc(p.name)}</p><div class="line"><small id="progress">${progressText()}</small>${btn('Очистить','resetWeights()','bare muted')}</div>`+
+ `<div class="line"><h1>Калькулятор</h1>${ib('edit','tareSettings()','Настроить позиции и тару')}</div><p>${esc(p.name)}</p><div class="calcActions">${orderButton()}${btn("К завершению",`go('new/${point}')`,"primary sync","file")}</div><div class="line"><small id="progress">${progressText()}</small>${btn('Очистить','resetWeights()','bare muted')}</div>`+
  (p.products.length?catalogue(false):empty('Добавь позиции в настройках точки'))+btn('Настроить позиции и тару','tareSettings()','full','edit')
 }
 function progressText(){return 'Введено '+current().products.filter(x=>grossFor(x)!==undefined).length+' из '+current().products.length}
 function updateRow(id){
+ remember()
  const x=current().products.find(x=>x.id===id)
  modal.close()
  const row=app.querySelector('[data-id="'+id+'"]')
@@ -303,6 +416,7 @@ function expandStock(button){
 }
 function refreshSettings(pid,id){
  readings.delete(pid+'/'+id)
+ if(point===pid)remember()
  if(tab!=='products'){draw();if(pid===point)tareSettings();return}
  if(pid!==point)return
  const q=app.querySelector('.finder')?.value||'',y=window.scrollY
