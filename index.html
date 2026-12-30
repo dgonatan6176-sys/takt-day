@@ -41,6 +41,30 @@ dialog:has(#sortList){overscroll-behavior:contain;overflow-anchor:none}
 .cupTotal small{color:#d5e6dc}
 .cupTotal strong{display:block;font-size:28px;font-weight:600;line-height:1.3;margin-top:4px}
 #weightError:empty{margin:12px 0}
+
+.hero .planOpen{background:#ffffff15;color:white;margin-top:8px}
+.planBoard .track{background:#eef1e9;margin:4px 0 10px}
+.planBoard .track div{background:#61845d}
+.planBoard .grid{margin:8px 0 12px}
+.grid .booked{background:#ffedcd;color:#855317}
+.grid .booked.done{background:linear-gradient(135deg,#ffedcd 50%,#e2f5c2 50%)}
+.grid .booked.active,.grid .done.active,.planBoard [aria-pressed=true]{background:var(--pine);color:white}
+.grid .booked.active:after,.grid .done.active:after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:5px;border-radius:6px;background:#ffd38a}
+.grid .done.active:after{background:var(--lime)}
+.grid .done.booked.active:after{left:calc(50% - 7px);box-shadow:8px 0 #ffd38a}
+.planBoard sup{position:absolute;top:1px;right:3px;font-size:10px;font-weight:700}
+.planKey,.planChips{display:flex;gap:8px;flex-wrap:wrap}
+.planKey{margin-top:12px;justify-content:center;gap:18px}
+.planKey small:before{content:"";display:inline-block;width:10px;height:10px;background:#ffdfaa;margin-right:6px;border-radius:4px}
+.planKey small+small:before{background:#badd84}
+.planChips button{background:white;border:1px solid var(--line);padding:8px 13px;max-width:100%;overflow-wrap:anywhere}
+.planChips svg{width:16px;color:var(--muted)}
+.planStamp{background:#ffedcd;min-width:44px;text-align:center;line-height:1.2;padding:6px;border-radius:14px}
+.planStamp.checked{background:#e2f5c2}
+.planVisit{border-left:4px solid #f1bd68}
+.planOptions{max-height:49dvh;overflow:auto;margin-top:12px;overscroll-behavior:contain}
+.planOptions label{margin:0;padding:10px 4px;border-top:1px solid var(--line);color:var(--pine);font-size:16px;min-height:50px}
+.planOptions input{accent-color:var(--pine);width:23px;height:23px;min-height:0;flex:none;margin:0}
 </style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
 <meta name="referrer" content="no-referrer">
 <script>
@@ -188,11 +212,16 @@ function go(hash){if(busy)return;if(location.hash==='#'+hash)draw();else locatio
 window.onhashchange=()=>{if(location.hash.startsWith('#join/'))return location.reload();if(db){modal.close();draw();scrollTo(0,0)}}
 function draw(){
 let [page,id]=location.hash.slice(1).split('/')
-if(page==='point'&&db.points.some(p=>p.id===id))point=id;else if(!['counts','history','products','points','report','weigh','edit','new'].includes(page))page='home'
+if(page==='point'&&db.points.some(p=>p.id===id))point=id;else if(!['plan','counts','history','products','points','report','weigh','edit','new'].includes(page))page='home'
 if(['new','weigh'].includes(page)&&!db.points.some(p=>p.id===id)||['counts','report','edit'].includes(page)&&!findReport(id))page='home'
 if(['weigh','new'].includes(page))point=id
 let body
 switch(page){
+case 'plan':{
+ const m=/^20\d{2}-(0[1-9]|1[0-2])$/.test(id)?id:monthStep(today().slice(0,7),1)
+ if(!day.startsWith(m))day=m+'-01'
+ body=planner(m);break
+}
 case 'products':body=productPage(id);break
 case 'points':body='<h1>Точки</h1>'+btn('Добавить точку','editPoint(false)','primary full','add')+places(active())+(db.points.some(x=>x.hidden)?'<h3 class="section">Архив</h3>'+places(db.points.filter(p=>p.hidden)):'');break
 case 'point':body=back('Точки','points')+`<div class="line"><h1>${esc(current().name)}</h1>${btn('Настройки','editPoint(true)','bare sync','edit')}</div>`+btn(pending(id)?'Продолжить ревизию':'Новая ревизия',`start('${id}')`,'primary full','add')+btn('Калькулятор веса',`go('weigh/${id}')`,'light full','calc')+'<h2 class="section">История точки</h2>'+list(reports().filter(r=>r.point===id));break
@@ -203,20 +232,99 @@ case 'weigh':body=weigh();break
 case 'edit':case 'new':body=editor(page,id);break
 default:body=home()
 }
-tab=page==='products'?'products':page==='home'?page:['counts','history','report'].includes(page)?'history':'points'
+tab=page==='products'?'products':['home','plan'].includes(page)?'home':['counts','history','report'].includes(page)?'history':'points'
 app.innerHTML=`<header>${brand}${btn('Журнал','profile()','bare sync','file')}</header><div class="sheet">${body}</div><nav>${[['home','cal','Календарь'],['points','pin','Точки'],['products','stock','Позиции'],['history','file','Отчёты']].map(([k,i,l])=>btn(l,`go('${k}')`,tab===k?'on':'',i)).join('')}</nav>`
 }
 function back(l,k){return btn(l,`go('${k}')`,'bare section','back')}
 function list(rows){return rows.length?'<div class="card">'+rows.map(r=>btn(`<span class="badge">${icon('file')}</span><span class="grow">${esc(r.name)}<small>${fmt(r.date)} · Расхождений: ${r.items.length}${countSize(r)?' · Подсчитано: '+countSize(r):''}</small></span>${icon('next')}`,`go('report/${r.id}')`,'item')).join('')+'</div>':empty('Ревизий пока нет')}
 function places(rows,choose=false){return rows.length?'<div class="card">'+rows.map(p=>{let last=reports().find(r=>r.point===p.id);return btn(`<span class="badge">${icon('pin')}</span><span class="grow">${esc(p.name)}<small>${last?'Последняя · '+fmt(last.date):'Ещё не проверяли'}</small></span>${icon('next')}`,choose?`start('${p.id}',true)`:`go('point/${p.id}')`,'item')}).join('')+'</div>':empty('Добавь первую точку, чтобы начать')}
 function shift(n){let d=new Date(day+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+n);day=iso(d);draw()}
+function monthStep(m,n){
+ const d=new Date(m+'-01T12:00');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)
+}
+function monthTitle(m){
+ const t=fmt(m+'-01',{month:'long',year:'numeric'}).replace(' г.','')
+ return t[0].toUpperCase()+t.slice(1)
+}
+function planDates(p){
+ return Array.isArray(p.plan)?p.plan.filter(s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)):[]
+}
+function scheduled(m){
+ const done=new Set(db.reports.map(r=>r.point+'/'+r.date))
+ return active().flatMap(p=>planDates(p).filter(s=>s.startsWith(m)).map(date=>({p,date,done:done.has(p.id+'/'+date)}))).sort((a,b)=>a.date.localeCompare(b.date))
+}
+function calendarGrid(m,cell){
+ const d=new Date(m+'-01T12:00')
+ let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat((d.getDay()+6)%7)
+ while(iso(d).startsWith(m)){html+=cell(iso(d),d.getDate());d.setDate(d.getDate()+1)}
+ return '<div class="grid">'+html+'</div>'
+}
+function planStatus(x){
+ return x.done?'Проведена':x.date<today()?'Нет отчёта':x.date===today()?'Сегодня':'По плану'
+}
+function planRows(entries){
+ return entries.map(x=>btn(`<span class="planStamp ${x.done?'checked':''}">${x.date.slice(-2)}<small>${fmt(x.date,{weekday:'short'})}</small></span><span class="grow">${esc(x.p.name)}<small>${planStatus(x)}</small></span>${icon('edit')}`,`editPlan('${x.p.id}','${x.date.slice(0,7)}')`,'item')).join('')
+}
+function planner(m){
+ const all=active(),entries=scheduled(m),covered=new Set(entries.map(x=>x.p.id)),free=all.filter(p=>!covered.has(p.id))
+ return back('Календарь','home')+`<h1>План на месяц</h1>
+ <div class="card planBoard"><div class="line">${ib('back',"movePlan(-1)",'Предыдущий месяц')}<h2>${monthTitle(m)}</h2>${ib('next',"movePlan(1)",'Следующий месяц')}</div>
+ <div class="line"><b>Точки · ${covered.size} из ${all.length}</b><small>Ревизий в плане · ${entries.length}</small></div>
+ <div class="track"><div style="width:${100*covered.size/(all.length||1)}%"></div></div>
+ ${calendarGrid(m,(s,n)=>{
+ const a=entries.filter(x=>x.date===s)
+ return btn(n+(a.length?'<sup>'+a.length+'</sup>':''),`planDay('${s}')`,a.length?a.every(x=>x.done)?'done':'booked':'')
+ })}
+ <small>Нажми на дату, чтобы выбрать точки. Цифра в углу показывает, сколько точек в плане.</small></div>
+ ${free.length?'<h2 class="section">Без даты · '+free.length+'</h2><div class="planChips">'+free.map(p=>btn(esc(p.name),`editPlan('${p.id}','${m}')`,'','add')).join('')+'</div>':all.length?'<p class="section">Все точки в плане</p>':btn('Добавить точку','editPoint(false)','primary full','add')}
+ ${entries.length?'<h2 class="section">Расписание</h2><div class="card">'+planRows(entries)+'</div>':''}`
+}
+function movePlan(n){
+ if(busy)return
+ const m=monthStep(day.slice(0,7),n)
+ history.replaceState(null,'','#plan/'+m);draw();scrollTo(0,0)
+}
+function updatePlan(d,pid,match,dates){
+ const p=d.points.find(x=>x.id===pid)
+ p.plan=[...new Set([...planDates(p).filter(s=>!match(s)),...dates])].sort()
+}
+function planDay(s){
+ const all=active()
+ if(!all.length)return editPoint(false)
+ popup(fmt(s),'<small>Отметь все точки на этот день. Чтобы снять точку с плана, убери галочку.</small><div class="planOptions">'+all.map(p=>{
+ const other=planDates(p).filter(t=>t!==s&&t.startsWith(s.slice(0,7)))
+ return `<label class="line"><span class="grow">${esc(p.name)}${other.length?'<small>Ещё в плане · '+other.map(t=>fmt(t,{day:'numeric',month:'short'})).join(', ')+'</small>':''}</span><input type="checkbox" value="${p.id}" ${planDates(p).includes(s)?'checked':''}></label>`
+ }).join('')+'</div>'+btn('Сохранить план',`savePlanDay('${s}')`,'primary full'))
+ modal.scrollTop=0
+}
+function savePlanDay(s){
+ const ids=new Set([...modal.querySelectorAll('input:checked')].map(x=>x.value))
+ const changed=active().filter(p=>planDates(p).includes(s)!==ids.has(p.id))
+ if(!changed.length)return modal.close()
+ save(d=>changed.forEach(p=>updatePlan(d,p.id,t=>t===s,ids.has(p.id)?[s]:[])),()=>{day=s;draw()})
+}
+function editPlan(id,m){
+ const p=active().find(x=>x.id===id),dates=planDates(p)
+ popup(esc(p.name),`<p>${monthTitle(m)}</p><small>Выбери одну или несколько дат. Повторное нажатие снимает отметку.</small>
+ <div class="planBoard">${calendarGrid(m,(s,n)=>`<button type="button" data-date="${s}" aria-pressed="${dates.includes(s)}" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">${n}</button>`)}</div>`+btn('Сохранить даты',`saveDates('${id}','${m}')`,'primary full')+btn('Отмена','modal.close()','full bare'))
+ modal.scrollTop=0
+}
+function saveDates(id,m){
+ const dates=[...modal.querySelectorAll('[data-date][aria-pressed="true"]')].map(el=>el.dataset.date)
+ const before=planDates(active().find(p=>p.id===id)).filter(t=>t.startsWith(m))
+ if(before.join()===dates.join())return modal.close()
+ save(d=>updatePlan(d,id,t=>t.startsWith(m),dates),draw)
+}
+function dayPlans(entries){
+ return entries.filter(x=>!x.done&&x.date===day).map(({p})=>`<div class="card planVisit"><div class="line"><span class="grow"><small>${day<today()?'Нет отчёта':'Запланировано'}</small><b>${esc(p.name)}</b></span>${ib('edit',`editPlan('${p.id}','${day.slice(0,7)}')`,'Изменить даты')}</div>${day<=today()?btn(pending(p.id)?'Продолжить ревизию':'Начать ревизию',`start('${p.id}',true)`,'full primary','calc'):''}</div>`).join('')
+}
 function home(){
-let m=day.slice(0,7),first=new Date(m+'-01T12:00'),month=fmt(m+'-01',{month:'long',year:'numeric'}).replace(' г.',''),rows=reports().filter(r=>r.date.startsWith(m)),count=active().filter(p=>rows.some(r=>r.point===p.id)).length,total=active().length
-let cells='<span></span>'.repeat((first.getDay()+6)%7)
-while(iso(first).startsWith(m)){let s=iso(first);cells+=btn(first.getDate(),`day='${s}';draw()`,[s===day?'active':'',s===today()?'today':'',rows.some(r=>r.date===s)?'done':''].join(' '));first.setDate(first.getDate()+1)}
-return (version===0?'<div class="card"><h2>Уже есть точки?</h2><p class="muted">Открой свой журнал по личной ссылке. Повторно добавлять точки не нужно.</p>'+btn('Подключить журнал','connectJournal()','primary full')+'</div>':'')+`<div class="hero"><small>Проверено точек за месяц</small><div class="line"><div><strong>${count}</strong> из ${total}</div><span>Ревизий · ${rows.length}</span></div><div class="track"><div style="width:${100*count/(total||1)}%"></div></div>${btn(total?'Отметить ревизию':'Добавить точку',total?'pick()':'editPoint(false)','light full','add')}</div>
-<div class="card"><div class="line">${ib('back','shift(-1)','Предыдущий месяц')}<h2>${month[0].toUpperCase()+month.slice(1)}</h2>${ib('next','shift(1)','Следующий месяц')}</div><div class="grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<small>'+x+'</small>').join('')}${cells}</div></div>
-<div class="line section"><h2>${fmt(day,{day:'numeric',month:'long'})}</h2>${btn('Сегодня','day=today();draw()','bare muted')}</div>${list(rows.filter(r=>r.date===day))}`
+let m=day.slice(0,7),month=monthTitle(m),rows=reports().filter(r=>r.date.startsWith(m)),count=active().filter(p=>rows.some(r=>r.point===p.id)).length,total=active().length
+const entries=scheduled(m),daily=rows.filter(r=>r.date===day),target=m===today().slice(0,7)?monthStep(m,1):m
+const cells=calendarGrid(m,(s,n)=>btn(n,`day='${s}';draw()`,[s===day?'active':'',s===today()?'today':'',rows.some(r=>r.date===s)?'done':'',entries.some(x=>x.date===s&&!x.done)?'booked':''].join(' ')))
+return (version===0?'<div class="card"><h2>Уже есть точки?</h2><p class="muted">Открой свой журнал по личной ссылке. Повторно добавлять точки не нужно.</p>'+btn('Подключить журнал','connectJournal()','primary full')+'</div>':'')+`<div class="hero"><small>Проверено точек за месяц</small><div class="line"><div><strong>${count}</strong> из ${total}</div><span>Ревизий · ${rows.length}</span></div><div class="track"><div style="width:${100*count/(total||1)}%"></div></div>${day>today()&&total?btn('Запланировать на '+fmt(day,{day:'numeric',month:'short'}),`planDay('${day}')`,'light full','add'):btn(total?'Отметить ревизию':'Добавить точку',total?'pick()':'editPoint(false)','light full','add')}${total?btn('План на месяц · '+fmt(target+'-01',{month:'long'}),`go('plan/${target}')`,'full planOpen','cal'):''}</div>
+<div class="card"><div class="line">${ib('back','shift(-1)','Предыдущий месяц')}<h2>${month}</h2>${ib('next','shift(1)','Следующий месяц')}</div>${cells}<div class="planKey"><small>В плане</small><small>Проведено</small></div>${entries.length?btn("Расписание · "+monthTitle(m),`go('plan/${m}')`,"full","cal"):""}</div>
+<div class="line section"><h2>${fmt(day,{day:'numeric',month:'long'})}</h2>${btn('Сегодня','day=today();draw()','bare muted')}</div>${dayPlans(entries)}${daily.length?list(daily):entries.some(x=>x.date===day)?'':empty('На этот день ревизий нет')}${total&&day<=today()?btn('Выбрать точки на этот день',`planDay('${day}')`,'full','cal'):''}`
 }
 function pick(){popup(fmt(day),places(active(),true))}
 function editPoint(edit){let p=edit?current():null;popup(edit?'Настройки точки':'Новая точка',`<form onsubmit="putPoint(event,${edit})"><label>Название или адрес<input required maxlength="90" autofocus id="place" value="${esc(p?.name||'')}"></label><button class="primary full">Сохранить</button></form>`+(edit?btn('Позиции и тара','tareSettings()','full light','calc')+btn(p.hidden?'Восстановить':'В архив','archive()','full'):'') )}
