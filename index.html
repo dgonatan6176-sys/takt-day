@@ -20,7 +20,18 @@ dialog:has(#sortList){overscroll-behavior:contain;overflow-anchor:none}
 .lifting button{visibility:hidden}
 .lifting:after{content:attr(data-rank);position:absolute;right:10px;font-size:13px;color:var(--pine);background:var(--lime);padding:5px 9px;font-weight:650;border-radius:10px;font-variant-numeric:tabular-nums}
 .sortActions{position:sticky;z-index:4;bottom:-20px;background:#f5f6ef;padding-bottom:15px}
-@media(prefers-reduced-motion:reduce){.sortLine{transition:none}}.counted{padding:12px 0}.calcActions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:8px}.calcActions button{font-size:14px}</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
+@media(prefers-reduced-motion:reduce){.sortLine{transition:none}}.counted{padding:12px 0}.calcActions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:8px}.calcActions button{font-size:14px}
+#cupForm [hidden]{display:none!important}
+.cupTabs{display:flex;padding:4px;background:#e6ece4;border-radius:16px;margin-top:12px}
+.cupTabs button{flex:1;background:none;min-height:38px;padding:6px;font-size:14px}
+.cupTabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #103d3214;font-weight:600}
+#scaleFields input{font-size:24px;padding:10px;font-variant-numeric:tabular-nums}
+#scaleFields label small{margin-top:5px;font-size:12px}
+.cupTotal{background:var(--pine);border-radius:18px;padding:14px 16px;color:var(--lime)}
+.cupTotal small{color:#d5e6dc}
+.cupTotal strong{display:block;font-size:28px;font-weight:600;line-height:1.3;margin-top:4px}
+#weightError:empty{margin:12px 0}
+</style></head><body><main id="app">Загрузка…</main><dialog id="modal"></dialog><div id="msg" role="status"></div>
 <meta name="referrer" content="no-referrer">
 <script>
 'use strict'
@@ -345,10 +356,10 @@ function restoreInputs(){
  for(const p of db.points){
   const saved=pending(p.id)
   if(!saved)continue
-  for(const [id,raw,unit,tare] of saved.values){
+  for(const [id,raw,unit,tare,detail] of saved.values){
    const x=p.products.find(x=>x.id===id)
    if(!x||typeof raw!=='string'||(pieces(x)?'шт':'г')!==unit||totalTare(x)!==tare)continue
-   try{netWeight(raw,x);readings.set(p.id+'/'+id,raw)}catch{}
+   try{netWeight(raw,x);readings.set(p.id+'/'+id,restoreCup(x,raw,detail))}catch{}
   }
  }
 }
@@ -360,7 +371,7 @@ function remember(){
  const p=current()
  if(!p||localStorage.getItem(storage)!==key)return
  const d=draft?.point===point&&!findReport(draft.id)?{...draft,date:draft.date||today()}:newDraft(point)
- const values=p.products.filter(x=>grossFor(x)!==undefined).map(x=>[x.id,grossFor(x),pieces(x)?'шт':'г',totalTare(x)])
+ const values=p.products.filter(x=>grossFor(x)!==undefined).map(x=>[x.id,grossFor(x),pieces(x)?'шт':'г',totalTare(x),readingFor(x)?.grams?readingFor(x):null])
  try{
  if(!values.length&&!d.items.length&&d.date===today())localStorage.removeItem(pendingKey(point))
  else localStorage.setItem(pendingKey(point),JSON.stringify({...d,values}))
@@ -390,7 +401,8 @@ function countsPage(r){
 
 const readings=new Map()
 const totalTare=x=>Math.round(x.tares.reduce((sum,n)=>sum+n,0)*1e6)/1e6
-const grossFor=x=>readings.get(point+'/'+x.id)
+const readingFor=x=>readings.get(point+'/'+x.id)
+const grossFor=x=>readingFor(x)?.raw??readingFor(x)
 function netWeight(raw,x){
  const gross=parse(raw)
  if(pieces(x)){if(!Number.isInteger(gross)||gross<0||gross>=1e9)throw Error('Введи целое количество штук от 0');return gross}
@@ -406,7 +418,8 @@ const groupOf=x=>typeof x.group==='string'&&x.group.trim()?x.group:'Другие
 const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim()
 function productRow(x,settings){
  const raw=grossFor(x),has=raw!==undefined,unit=pieces(x)?'шт':'г',tare=totalTare(x)
- const info=pieces(x)?'Поштучно':tare?(has&&!settings?num(parse(raw))+' − '+num(tare)+' г':'Тара · '+num(tare)+' г'):'Без тары'
+ const spec=cupSpec(x)
+ const info=spec?'По весу · '+num(spec.grams)+' г/шт.':pieces(x)?'Поштучно':tare?(has&&!settings?num(parse(raw))+' − '+num(tare)+' г':'Тара · '+num(tare)+' г'):'Без тары'
  const value=has?num(netWeight(raw,x))+' '+unit:unit
  return btn(`<span class="grow">${esc(x.name)}<small>${settings&&x.code?'Код '+esc(x.code):info}</small></span><span class="result ${has&&!settings?'ready':''}">${settings?(pieces(x)?'шт':tare?'Тара '+num(tare)+' г':'г'):value}</span>`+(settings?icon('edit'):''),`${settings?'productSettings':'openCalc'}('${x.id}')`,'item')
 }
@@ -444,8 +457,76 @@ function updateRow(id){
  if(row)row.innerHTML=productRow(x,false)
  $('progress').textContent=progressText()
 }
+function cupSpec(x){
+ if(!pieces(x))return
+ const name=normalize(x.name).replace(/\s+/g,' ').replace('.',',')
+ const grams=new Map([
+  ['стакан 0,2',6],['стакан 0,3',9],['стакан 0,4',10.5],['стакан 0,5',12.6],
+  ['стакан пластик 375 мл',13.1],['стакан пластик 500 мл',15.5],['стакан пластик 650 мл',23.5],
+  ['крышка маленькая',4],['крышка большая',4.6]
+ ]).get(name)
+ if(grams)return {grams,size:50}
+}
+function cupCount(spec,weight,sleeves){
+ if(!weight&&!sleeves)throw Error('Укажи вес или число рукавов. Если остатка нет, введи 0.')
+ const g=parse(weight||'0'),n=parse(sleeves||'0')
+ if(!(g>=0&&g<1e9))throw Error('Проверь вес в граммах')
+ if(!/^\d+$/.test(sleeves||'0')||n>=1e9)throw Error('Введи целое число рукавов от 0')
+ const loose=Math.round(Math.round(g*1e6)/Math.round(spec.grams*1e6)),packed=n*spec.size
+ if(loose+packed>=1e9)throw Error('Слишком большое количество')
+ return {loose,packed,raw:String(loose+packed),weight,sleeves,...spec}
+}
+function restoreCup(x,raw,detail){
+ const spec=cupSpec(x)
+ if(spec&&detail?.grams===spec.grams&&detail.size===spec.size&&typeof detail.weight==='string'&&typeof detail.sleeves==='string'){
+  try{const c=cupCount(spec,detail.weight,detail.sleeves);if(c.raw===raw)return c}catch{}
+ }
+ return raw
+}
+function openCup(x,spec,prev){
+ const id=x.id,detail=readings.get(point+'/'+id)
+ const saved=detail?.grams===spec.grams&&detail.size===spec.size?detail:null
+ popup(esc(x.name),`<form id="cupForm" oninput="previewCup()" onsubmit="saveCup(event,'${id}')">
+ <div class="cupTabs"><button type="button" id="byScale" onclick="cupMode(false)">По весу</button><button type="button" id="byHand" onclick="cupMode(true)">Вручную</button></div>
+ <div id="scaleFields" data-grams="${spec.grams}" data-size="${spec.size}">
+ <div class="row"><label class="grow">Открытые, г<input inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0" id="looseG" value="${esc(saved?.weight??'')}"><small>${num(spec.grams)} г за штуку</small></label>
+ <label class="grow">Целые рукава<input inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0" id="packs" value="${esc(saved?.sleeves??'')}"><small>По ${spec.size} шт.</small></label></div>
+ <div class="cupTotal" aria-live="polite"><small id="cupParts"></small><strong id="cupResult"></strong></div></div>
+ <label id="manualField" hidden>Количество, шт<input class="bigWeight" inputmode="numeric" maxlength="9" placeholder="0" id="gross" value="${prev??''}"></label>
+ <p class="minus" id="weightError" role="alert"></p><button class="primary full">ОК</button></form>`+
+ (prev!==undefined?btn('Очистить',`readings.delete(point+'/${id}');updateRow('${id}')`,'full bare minus'):''))
+ cupMode(prev!==undefined&&!saved)
+}
+function cupMode(manual){
+ $('scaleFields').hidden=manual;$('manualField').hidden=!manual
+ $('byScale').setAttribute('aria-pressed',!manual);$('byHand').setAttribute('aria-pressed',manual)
+ previewCup()
+ const field=$(manual?'gross':'looseG');field.focus();field.select()
+}
+function previewCup(submit=false){
+ $('weightError').textContent=''
+ if($('scaleFields').hidden)return
+ const d=$('scaleFields').dataset,w=val('looseG'),n=val('packs')
+ $('cupResult').textContent='— шт.'
+ $('cupParts').textContent='По весу округляем до целой штуки'
+ if(!submit&&!w&&!n)return
+ try{
+  const c=cupCount({grams:+d.grams,size:+d.size},w,n)
+  $('cupParts').textContent=num(c.loose)+' по весу + '+num(c.packed)+' в рукавах'
+  $('cupResult').textContent=num(+c.raw)+' шт.'
+  return c
+ }catch(err){$('weightError').textContent=err.message}
+}
+function saveCup(e,id){
+ if($('scaleFields').hidden)return takeWeight(e,id)
+ e.preventDefault()
+ const c=previewCup(true)
+ if(c){readings.set(point+'/'+id,c);updateRow(id)}
+}
 function openCalc(id){
  const x=current().products.find(x=>x.id===id), prev=grossFor(x),pcs=pieces(x),tare=totalTare(x)
+ const spec=cupSpec(x)
+ if(spec)return openCup(x,spec,prev)
  popup(esc(x.name),`<form onsubmit="takeWeight(event,'${id}')"><label>${pcs?'Количество, шт':tare?'Общий вес с тарой, г':'Вес, г'}<input class="bigWeight" type="text" inputmode="${pcs?'numeric':'decimal'}" autocomplete="off" enterkeyhint="done" autofocus id="gross" required maxlength="16" placeholder="0" value="${prev??''}"></label>${pcs||!tare?'':'<small>Вычтем тару · '+num(tare)+' г</small>'}<p class="minus" id="weightError" role="alert"></p><button class="primary full">ОК</button></form>`+(prev!==undefined?btn('Очистить',`readings.delete(point+'/${id}');updateRow('${id}')`,'full bare minus'):''))
  $('gross').focus();$('gross').select()
 }
