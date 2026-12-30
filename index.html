@@ -241,7 +241,22 @@ draft.date=val('date');let r=structuredClone(draft),fresh=!findReport(r.id);if(f
 save(d=>{d.reports=[r,...d.reports.filter(x=>x.id!==r.id)]},()=>{day=r.date;if(fresh){clearPoint(r.point);localStorage.removeItem(pendingKey(r.point))}draft=null;go('report/'+r.id)})}
 function amount(x){return (x.sign==='minus'?'−':'+')+num(x.qty)+' '+x.unit}
 const groups=[['minus','Недостача'],['plus','Излишки']]
-function reportText(r){let lines=['Ревизия · '+r.name,fmt(r.date)];for(let [s,t] of groups){let a=r.items.filter(x=>x.sign===s);if(a.length)lines.push('',(s==='minus'?'🔴 ':'🟢 ')+t,...a.map(x=>'• '+x.name+'   '+amount(x)))}if(!r.items.length)lines.push('','Без значимых расхождений');return lines.join('\n')}
+function reportText(r){
+ const lines=['📍 '+r.name,'Ревизия · '+fmt(r.date)]
+ for(const [sign,title] of groups){
+  const items=r.items.filter(x=>x.sign===sign)
+  if(!items.length)continue
+  const n=items.length,last=n%10
+  const word=n%100>=11&&n%100<=14?'позиций':last===1?'позиция':last>=2&&last<=4?'позиции':'позиций'
+  lines.push('',(sign==='minus'?'🔴 ':'🟢 ')+title+' · '+n+' '+word)
+  for(const x of items){
+   const qty=amount(x).replace(/\s+/g,'\u00a0')
+   lines.push(qty+'\u00a0· '+x.name)
+  }
+ }
+ if(!r.items.length)lines.push('','✅ Без значимых расхождений')
+ return lines.join('\n')
+}
 function showReport(r){return back('К точке','point/'+r.point)+countsLink(r)+`<div class="card paper"><small>РЕВИЗИЯ · ${fmt(r.date)}</small><h1>${esc(r.name)}</h1>${groups.map(([s,t])=>{let a=r.items.filter(x=>x.sign===s);return a.length?`<h3 class="${s}">${t}</h3>`+a.map(x=>`<div class="line rule"><span>${esc(x.name)}</span><b class="qty ${s}">${amount(x)}</b></div>`).join(''):''}).join('')||'Без значимых расхождений'}</div><div class="row">${btn('Копировать',`send('${r.id}',false)`,'primary full','copy')}${btn('Поделиться',`send('${r.id}',true)`,'light full')}</div>${btn('Изменить',`go('edit/${r.id}')`,'full','edit')}${btn('Удалить ревизию',`removeReport('${r.id}')`,'bare full minus')}`}
 function removeReport(id){if(confirm('Удалить ревизию, её подсчёты и отчёт?'))save(d=>d.reports=d.reports.filter(x=>x.id!==id),()=>go('history'))}
 async function send(id,share){let text=reportText(findReport(id));try{if(share&&navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Отчёт скопирован')}catch(e){if(e.name!=='AbortError')popup('Скопируй текст',`<textarea style="width:100%" rows="14">${esc(text)}</textarea>`)}}
